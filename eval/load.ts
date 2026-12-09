@@ -2,7 +2,7 @@
 // eval/private/ if that folder exists. A private case is two files with the
 // same name: `<id>.txt` (the posting as the extension read it) and
 // `<id>.json` ({ "draft": false, "note": "...", "expect": { ... } }, see Expect
-// in cases.ts). ~/Desktop/gxl/sosyal/tools/klartext-save-case.mjs writes both
+// in cases.ts). A small Playwright step outside this repo writes both
 // for the job open in the test browser, with a draft expectation to check.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
