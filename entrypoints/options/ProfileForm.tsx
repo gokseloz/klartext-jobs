@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { browser } from '#imports';
+import { pdfErrorMessage } from '@/core/pdf';
 import { DEFAULT_PREFERENCES, LEVELS, parseList, type ContractType, type Level, type Profile, type Workplace } from '@/core/profile';
 import type { ProfileFromCvMessage, ProfileFromCvResult } from '@/core/types';
 import { profileSetting } from '@/lib/settings';
@@ -49,6 +50,8 @@ export function ProfileForm({ hasKey }: { hasKey: boolean }) {
   const [saved, setSaved] = useState(false);
   const [cv, setCv] = useState('');
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
+  const [pdfStatus, setPdfStatus] = useState<Status>({ kind: 'idle' });
+  const fileInput = useRef<HTMLInputElement>(null);
 
   const load = (p: Profile) => {
     setProfile(p);
@@ -79,7 +82,35 @@ export function ProfileForm({ hasKey }: { hasKey: boolean }) {
     if (!result.ok) return setStatus({ kind: 'error', text: result.message });
     load(result.profile);
     setCv('');
+    setPdfStatus({ kind: 'idle' });
     setStatus({ kind: 'ok', text: 'Draft filled in from your CV. Check it, then save.' });
+  };
+
+  // The PDF becomes text in this page and lands in the CV box, so the user sees
+  // what will be sent; "Read my CV" then works exactly as for pasted text.
+  const readPdfFile = async (file: File) => {
+    setPdfStatus({ kind: 'busy' });
+    try {
+      const { readPdf } = await import('@/lib/pdf');
+      const { text, pages, pagesRead } = await readPdf(file);
+      if (!text) {
+        return setPdfStatus({ kind: 'error', text: 'No text found in this PDF. If it is a scan, paste the text instead.' });
+      }
+      setCv(text);
+      const read = pagesRead < pages ? `The first ${pagesRead} of ${pages} pages` : pages === 1 ? '1 page' : `${pages} pages`;
+      setPdfStatus({ kind: 'ok', text: `${read} of ${file.name} read. Check the text, then read your CV.` });
+    } catch (error) {
+      setPdfStatus({ kind: 'error', text: pdfErrorMessage(error) });
+    }
+  };
+
+  // Dropping a file on the page would open it in the tab instead.
+  const dropPdf = (e: React.DragEvent) => {
+    const file = e.dataTransfer.files[0];
+    if (!file) return;
+    e.preventDefault();
+    if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) void readPdfFile(file);
+    else setPdfStatus({ kind: 'error', text: 'Only PDF files can be read. Paste other formats as text.' });
   };
 
   const save = async () => {
@@ -105,8 +136,36 @@ export function ProfileForm({ hasKey }: { hasKey: boolean }) {
         calls the API.
       </p>
 
-      <label htmlFor="cv">Paste your CV (optional)</label>
-      <textarea id="cv" rows={6} value={cv} onChange={(e) => setCv(e.target.value)} placeholder="Plain text of your CV or LinkedIn profile" />
+      <label htmlFor="cv">Your CV (optional)</label>
+      <div className="row">
+        <button disabled={pdfStatus.kind === 'busy'} onClick={() => fileInput.current?.click()}>
+          {pdfStatus.kind === 'busy' ? 'Reading the PDF…' : 'Choose a PDF…'}
+        </button>
+        <input
+          ref={fileInput}
+          type="file"
+          accept="application/pdf,.pdf"
+          aria-label="CV as PDF"
+          hidden
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            e.target.value = ''; // so the same file can be picked again
+            if (file) void readPdfFile(file);
+          }}
+        />
+        {pdfStatus.kind === 'ok' && <span className="small status-ok">{pdfStatus.text}</span>}
+        {pdfStatus.kind === 'error' && <span className="small status-error">{pdfStatus.text}</span>}
+        {pdfStatus.kind === 'idle' && <span className="small muted">or paste the text below.</span>}
+      </div>
+      <textarea
+        id="cv"
+        rows={cv.length > 500 ? 14 : 6}
+        value={cv}
+        onChange={(e) => setCv(e.target.value)}
+        onDragOver={(e) => e.dataTransfer.types.includes('Files') && e.preventDefault()}
+        onDrop={dropPdf}
+        placeholder="Plain text of your CV or LinkedIn profile"
+      />
       <div className="row">
         <button
           className="primary"
@@ -118,8 +177,9 @@ export function ProfileForm({ hasKey }: { hasKey: boolean }) {
         {!hasKey && <span className="small muted">Needs an API key.</span>}
       </div>
       <p className="small muted">
-        The CV is sent once to api.anthropic.com, with emails and phone numbers masked, and is not stored. Only the
-        profile below is kept, in this browser. About $0.0005.
+        A PDF is turned into text here in the browser; the file itself goes nowhere. The text is sent once to
+        api.anthropic.com, with emails and phone numbers masked, and is not stored. Only the profile below is kept, in
+        this browser. About $0.0005.
       </p>
 
       <label htmlFor="skills">Skills</label>

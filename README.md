@@ -64,7 +64,8 @@ No API call and no crawling: it reads the history and the cached analyses alread
 
 ## Profile and fit score
 
-- **Profile**: paste your CV in the settings and the model drafts a profile: skills, level, German and English, and your work history. You correct it in a plain form and add what a CV doesn't say: remote / hybrid / on-site, cities, minimum salary, contract types, visa sponsorship.
+- **Profile**: paste your CV in the settings, or pick it as a PDF, and the model drafts a profile: skills, level, German and English, and your work history. You correct it in a plain form and add what a CV doesn't say: remote / hybrid / on-site, cities, minimum salary, contract types, visa sponsorship.
+- **PDF CVs** are turned into text in the browser with [pdf.js](https://mozilla.github.io/pdf.js/) ([`core/pdf.ts`](core/pdf.ts)), and the text lands in the CV box: you see what will be sent, and it takes the same path as pasted text, masking included. Two-column CVs stay readable because the text keeps the PDF's drawing order (one column, then the next); sorting it by position would interleave the columns line by line. The coordinates only rebuild lines and paragraphs, so a title stays on one line with its right-aligned dates. pdf.js is loaded only when you pick a PDF. A scanned PDF has no text: paste it instead.
 - The model only copies from the CV. Code computes the rest: **years of experience** from the role dates (overlaps once, internships and earlier careers left out), and **language levels** from the wording ("Limited working proficiency" → B1, "verhandlungssicher" → C1). LLMs are unreliable at date arithmetic and gave a different level for the same wording on different runs.
 - **Fit score**: 100 minus fixed penalties ([`core/score.ts`](core/score.ts)), e.g. German two levels short −30, all must-haves missing −35 (proportional), on-site when you want remote −15, below your minimum salary −15. **Unknowns cost nothing**: a posting that hides the salary is not punished, the reason list says "Salary not stated".
 - No LLM in the score: the same job and profile always give the same number, every point has a reason, and a posting can't talk its way to a better score. It is computed when the panel shows a job, not cached, so a changed profile re-scores every job without an API call.
@@ -78,7 +79,7 @@ content script ──job text──▶ cache? ──no──▶ mask contacts �
 (reads, never clicks)                                         (structured output)  German rule, jargon
 ```
 
-- `core/`: plain TypeScript, tested with Vitest. Schema (`schema.ts`), prompt (`prompt.ts`), masking (`mask.ts`), quote check (`quotes.ts`), language detection (`language.ts`), jargon dictionary (`jargon.ts`), analysis pipeline (`analysis.ts`), profile from a CV (`profile.ts`), skill matching (`skills.ts`), fit score (`score.ts`), job history and notices (`history.ts`), market report (`report.ts`), agency list (`agencies.ts`), Blue Card thresholds (`bluecard.ts`), LLM provider (`llm/`, one `extract(prompt, schema)` call for jobs and CVs).
+- `core/`: plain TypeScript, tested with Vitest. Schema (`schema.ts`), prompt (`prompt.ts`), masking (`mask.ts`), PDF to text (`pdf.ts`), quote check (`quotes.ts`), language detection (`language.ts`), jargon dictionary (`jargon.ts`), analysis pipeline (`analysis.ts`), profile from a CV (`profile.ts`), skill matching (`skills.ts`), fit score (`score.ts`), job history and notices (`history.ts`), market report (`report.ts`), agency list (`agencies.ts`), Blue Card thresholds (`bluecard.ts`), LLM provider (`llm/`, one `extract(prompt, schema)` call for jobs and CVs).
 - `lib/`: extension storage, the analyzer (cache, one API call per job at a time) and the history writer (the background is the only writer, updates are queued).
 - `components/`: the card, the fit score, the history notices and the market report. Pure React, no extension APIs: the [demo page](demo/) renders the same components.
 - `demo/`: the static demo page (GitHub Pages). Saved analyses of synthetic postings ([`scripts/demo-data.ts`](scripts/demo-data.ts) takes them from an eval run), a made-up profile and history; the score, notices and report are computed in the page.
@@ -94,7 +95,7 @@ Model: Claude Haiku 5.5 with thinking off and low effort, chosen by the [eval](e
 - LinkedIn's widgets (hiring team names, Premium upsell) are removed first; email addresses and phone numbers are replaced with `[email]` and `[phone]`. The side panel shows the exact text that was sent.
 - Results are cached in the browser per job, prompt version and model, so a job you saw before costs nothing. Results of older prompt versions are deleted.
 - The job history (job ID, title, company, dates, "applied") stays in `chrome.storage.local` and is never sent anywhere.
-- Your CV is sent once when you click "Read my CV", with emails and phone numbers masked, and is not stored. Only the profile is kept, in `chrome.storage.local`.
+- Your CV is sent once when you click "Read my CV", with emails and phone numbers masked, and is not stored. Only the profile is kept, in `chrome.storage.local`. A PDF never leaves the browser: only the text read from it is sent, and you see it before you send it. Role dates such as "06/2023 - 05/2025" are not taken for phone numbers.
 - The key is kept in `chrome.storage.local` (not synced). Only the background script reads it and calls the API; LinkedIn pages can't access extension storage. The Anthropic SDK needs `dangerouslyAllowBrowser: true` for this: there is no backend, and the key is the user's own.
 
 ## Eval
@@ -116,7 +117,7 @@ Not in the Chrome Web Store yet. Build it and load it unpacked:
 nvm use && npm install && npm run build
 ```
 
-`chrome://extensions` → Developer mode → Load unpacked → `.output/chrome-mv3`. Then open the extension's settings, add an [Anthropic API key](https://console.anthropic.com/settings/keys) and paste your CV for the profile.
+`chrome://extensions` → Developer mode → Load unpacked → `.output/chrome-mv3`. Then open the extension's settings, add an [Anthropic API key](https://console.anthropic.com/settings/keys) and paste your CV (or pick the PDF) for the profile.
 
 Limits: LinkedIn only; the interface and the analysis are in English (quotes stay in the ad's language); the market report describes your own search, not the market.
 
@@ -133,7 +134,7 @@ Load `.output/chrome-mv3-dev` in `chrome://extensions` (Developer mode → Load 
 
 - `npm run build:test`: production build with a fourth version part that changes every minute. Chrome keeps running the cached service worker of an unpacked extension that is loaded again with the same version.
 - `ANTHROPIC_API_KEY=… npx tsx scripts/analyze.ts posting.txt`: run the analysis on a text file from the command line.
-- `ANTHROPIC_API_KEY=… npx tsx scripts/profile.ts cv.txt`: draft a profile from a CV text file; prints the roles behind the computed years.
+- `ANTHROPIC_API_KEY=… npx tsx scripts/profile.ts cv.txt`: draft a profile from a CV text file or PDF; prints the roles behind the computed years. `npx tsx scripts/profile.ts cv.pdf --text` prints the text the extension reads from a PDF, without an API call.
 - `npm run eval`: field-by-field accuracy on 26 synthetic postings, see [eval/README.md](eval/README.md) and the latest [report](eval/REPORT.md).
 - `npm run demo`: the demo page with hot reload; `npm run demo:build` builds it to `demo/dist`. `npm run demo:data -- eval/runs/<run>` refreshes its data from an eval run.
 

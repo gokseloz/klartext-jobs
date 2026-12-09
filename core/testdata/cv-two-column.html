@@ -1,0 +1,68 @@
+<!doctype html>
+<!--
+  A made-up two-column CV for the PDF tests. cv-two-column.pdf is this page
+  printed to PDF by Chrome (A4, background graphics on), the way many CV
+  builders make their PDFs. The sidebar comes first in the HTML.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Alex Example – CV</title>
+    <style>
+      @page { size: A4; margin: 0; }
+      body { margin: 0; font: 10pt/1.4 Helvetica, Arial, sans-serif; color: #222; }
+      .page { display: grid; grid-template-columns: 62mm 1fr; min-height: 297mm; }
+      aside { background: #eef1f4; padding: 14mm 6mm; font-size: 8.5pt; }
+      main { padding: 14mm 10mm; }
+      h1 { font-size: 22pt; margin: 0; }
+      h2 { font-size: 12pt; margin: 6mm 0 2mm; }
+      .role { display: flex; justify-content: space-between; font-weight: bold; margin-top: 3mm; }
+      ul { margin: 1mm 0; padding-left: 5mm; }
+      p { margin: 1mm 0; }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <aside>
+        <h2>Contact</h2>
+        <p>alex.example@example.com</p>
+        <p>+49 151 23456789</p>
+        <p>Nuremberg, Germany</p>
+        <h2>Skills</h2>
+        <p><b>Frontend:</b> TypeScript, React, Next.js, Tailwind CSS</p>
+        <p><b>Backend:</b> Node.js, NestJS, PostgreSQL, GraphQL</p>
+        <p><b>Cloud:</b> AWS (Lambda, S3, DynamoDB), Docker, Terraform</p>
+        <h2>Languages</h2>
+        <p>English – Fluent</p>
+        <p>German – B2</p>
+        <p>Spanish – Basic</p>
+      </aside>
+      <main>
+        <h1>Alex Example</h1>
+        <p>Senior Software Engineer</p>
+        <h2>Profile</h2>
+        <p>
+          Software engineer with six years of experience building web products with TypeScript, React and Node.js,
+          from API design to cloud infrastructure on AWS. Enjoys working closely with product and design.
+        </p>
+        <h2>Experience</h2>
+        <div class="role"><span>Senior Software Engineer, Brightwave GmbH</span><span>06/2023 - Present</span></div>
+        <ul>
+          <li>Lead the frontend of a logistics platform used by 200 warehouses across Europe.</li>
+          <li>Built an event pipeline on AWS Lambda and DynamoDB; cut report latency from minutes to seconds.</li>
+        </ul>
+        <div class="role"><span>Software Engineer, Acme Sensors</span><span>01/2020 - 05/2023</span></div>
+        <ul>
+          <li>Developed dashboards for industrial sensors with React and GraphQL.</li>
+          <li>Introduced end-to-end tests with Playwright and a CI pipeline on GitHub Actions.</li>
+        </ul>
+        <div class="role"><span>Working Student, Brightfield Labs</span><span>10/2018 - 12/2019</span></div>
+        <ul>
+          <li>Maintained internal tools in Python and Django.</li>
+        </ul>
+        <h2>Education</h2>
+        <div class="role"><span>B.Sc. Computer Science, TH Example</span><span>2015 - 2019</span></div>
+      </main>
+    </div>
+  </body>
+</html>
