@@ -1,0 +1,213 @@
+/* Demo page layout. The card, notices and report use components/ui.css as in the extension. */
+
+.demo {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px 20px 32px;
+}
+
+.demo a {
+  color: var(--ok);
+}
+
+.demo-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.demo-title h1 {
+  font-size: 22px;
+}
+
+.demo-title p {
+  margin: 2px 0 0;
+  opacity: 0.75;
+}
+
+.demo-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.demo-tabs button[aria-pressed='true'] {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+}
+
+.demo-tabs a {
+  margin-left: 6px;
+}
+
+.demo-note {
+  margin: 12px 0 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--soft);
+}
+
+.demo-profile {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.demo-profile select {
+  font: inherit;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--soft);
+  color: inherit;
+}
+
+/* Jobs | posting | side panel */
+.demo-grid {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 400px;
+  gap: 16px;
+  align-items: start;
+}
+
+.demo-grid h3 {
+  margin-top: 0;
+}
+
+.demo-jobs ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+
+.demo-jobs button {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border-color: transparent;
+  background: none;
+  text-align: left;
+}
+
+.demo-jobs button:hover {
+  background: var(--soft);
+}
+
+.demo-jobs button[aria-current='true'] {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 10%, transparent);
+}
+
+.demo-jobs button > span:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.demo-job-title {
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.demo-score {
+  flex: none;
+  min-width: 2.2em;
+  padding: 1px 0;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: white;
+}
+
+.band-strong {
+  background: var(--good);
+}
+.band-good {
+  background: var(--ok);
+}
+.band-fair {
+  background: var(--warn);
+}
+.band-weak {
+  background: var(--bad);
+}
+
+.demo-posting pre {
+  margin: 0;
+  max-height: none;
+  padding: 16px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* Looks like Chrome's side panel: a fixed width column next to the page. */
+.demo-panel {
+  position: sticky;
+  top: 12px;
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: Canvas;
+  box-shadow: 0 2px 12px color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.demo-report {
+  padding: 0 0 24px;
+}
+
+.demo-footer {
+  margin-top: 32px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 1150px) {
+  .demo-grid {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .demo-posting {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .demo-panel {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .demo {
+    padding: 12px;
+  }
+  .demo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .demo-jobs ul {
+    max-height: 220px;
+    overflow: auto;
+  }
+  /* The panel first: it is what the demo is about. */
+  .demo-panel {
+    grid-row: 2;
+  }
+  .demo-posting {
+    grid-row: 3;
+  }
+}

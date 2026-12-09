@@ -1,0 +1,38 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+.output
+stats.html
+stats-*.json
+.wxt
+web-ext.config.ts
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local env and secrets
+.env*
+
+# Real job postings for eval stay local (copyright, personal data)
+eval/private/
+
+# Eval runs (full analyses per attempt); the summary goes to eval/REPORT.md
+eval/runs/
+
+# Demo page build (GitHub Pages)
+demo/dist/

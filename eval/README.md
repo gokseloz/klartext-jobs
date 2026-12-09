@@ -1,0 +1,58 @@
+# Eval
+
+Measures how well the extraction works, field by field, and picks the model settings. The latest numbers are in [REPORT.md](REPORT.md) (prompt v3, the chosen setting only). The run that compared the three settings and chose one: [reports/2026-12-08-prompt-v2.md](reports/2026-12-08-prompt-v2.md).
+
+```bash
+npm run eval -- --variants oracle,null          # free: checks the cases and the grader
+ANTHROPIC_API_KEY=… npm run eval                 # low, off, medium × 3 reps (~$0.15)
+ANTHROPIC_API_KEY=… npm run eval -- --private --report   # also eval/private/, writes REPORT.md
+```
+
+## How it works
+
+- **Cases** ([cases.ts](cases.ts)): 26 synthetic postings, each testing one thing: the four German classes, CEFR levels, salary formats (`65.000 – 80.000 €`, `€65-85k`, `up to 85K`, hourly, monthly, salary only in LinkedIn's header chip), remote/hybrid/on-site, a header chip that contradicts the description, agency and fixed-term postings, a posting with almost no information, and a prompt injection. Companies and people are made up.
+- **Only unambiguous fields are graded.** If two careful readers could disagree on a field, it is left out of `expect`, so a miss is a real miss.
+- **The runner** ([run.ts](run.ts)) calls `analyzeJob`, the same function the extension uses, so the German rule and the quote check are part of what is measured. It checks that the response came from the model asked for, has a per-case timeout, and keeps attempts that produced no answer (API error, timeout) out of the scores.
+- **The grader** ([grade.ts](grade.ts)) is code, not an LLM: exact comparisons, skill names normalised (`Node.js` = `NodeJS`, but `Java` ≠ `JavaScript` and `C` ≠ `C++`).
+- **Two free baselines check the eval itself:** `oracle` answers with the expected values and must score 100%; `null` answers "unknown" everywhere and scores 17%. Both also run as unit tests.
+- **Real postings** stay in `eval/private/` (gitignored: copyright, LinkedIn's terms, personal data). `~/Desktop/gxl/sosyal/tools/klartext-save-case.mjs` saves the job open in the test browser, with the model's answer as a *draft* expectation. Drafts are not scored, because grading the model against its own answer would only measure agreement with itself. A person checks each value, removes unclear ones, and sets `"draft": false`. Only numbers from the private set go into the report.
+
+## Results and decisions (08.12.2026)
+
+| Run | low | off | medium |
+| --- | --- | --- | --- |
+| Prompt v1, 22 cases | 97% | 99% | 98% |
+| Prompt v1, 3 held-out cases | 89% | 94% | 89% |
+| Prompt v2, all 25 cases | 99% | 100% | 100% |
+| Prompt v2, real posting (1) | 96% | 100% | 100% |
+
+`low` = effort low, adaptive thinking (the old default). `off` = effort low, thinking disabled. `medium` = effort medium, adaptive thinking. 3 reps each, field accuracy.
+
+**What v1 got wrong, and the v2 prompt rules for it:**
+- Header chip "On-site" with a description saying "remote or in our offices, as you like": every variant said hybrid. Rule: the description wins, and a fully remote option means `remote`.
+- "Good English" listed under requirements came back as `nice_to_have`, and "our company language is English" as `none`. Rule: English named in the profile at any level, or as working language, is `required`.
+- `low` read "our Cologne office" as a sign that German is needed. Rule: an office in Germany is not a sign.
+- `€65-85k` came back without a period. Rule: amounts in thousands are yearly.
+
+**Held-out cases.** Three cases were written after the v1 run and before v2 was tested, to see whether the new rules generalise instead of fitting the 22 cases. One of them found a bug in code, not in the prompt: a posting written in German that says "Deutschkenntnisse sind nicht erforderlich" was raised from `none` to `implicit` by the "posting is in German" rule. The rule now stays out when the model cites a verified sentence saying German is not needed.
+
+**Settings:** thinking disabled, effort low. As accurate as `medium` within the noise, at the cost and speed of `low`: ~$0.0003 per analysis and 2 s median on the synthetic set, against ~$0.0005 and 4.4 s for `medium`. On the real posting `medium` used 3K output tokens and took 11 s; `off` took 3 s.
+
+**Prompt caching:** the system prompt and the JSON schema (~3.6K tokens) are the same for every posting and are now cached. A cached prefix costs 0.1x, so an analysis dropped from ~$0.001 to ~$0.0003 when jobs are opened within 5 minutes of each other.
+
+## Limits
+
+- **The synthetic set is saturated.** All three variants score 99–100%, so it no longer separates them; it now works as a regression test. Harder or real cases are needed to measure further prompt changes.
+- **Expected values were written by Claude**, the synthetic ones and the one real posting, then checked against the text, not by a second person.
+- **The private set has one posting.** It grows as real jobs are opened and saved during the job search.
+- Quote verification was 100% everywhere. The check works (unit tests), but these postings did not tempt the model to paraphrase.
+
+## Prompt v3 (09.12.2026): hiring party
+
+New field `hiringParty` (direct employer / recruitment agency / unspecified) for the agency check. In the extension a fixed list of known agencies overrides the model ([`core/agencies.ts`](../core/agencies.ts)); the eval grades the model alone. Graded on 8 cases: the existing agency case, a new English agency case whose agency is not on the list (`agency-our-client-en`), and six employers, including a digital agency that builds shops for clients and a Salesforce consultancy (both employers, not recruiters).
+
+| Run (`off`, 3 reps) | Fields | hiringParty | Private set |
+| --- | --- | --- | --- |
+| Prompt v3, 26 cases | 99% | 96% (23/24) | 100% |
+
+The one miss: the consultancy came back `unspecified` once, which shows nothing on the card. Cost of the run: ~$0.03. On a real LinkedIn posting from a recruiter ("I'm hiring … on behalf of an exciting AI start-up") the model said `recruitment_agency` with a verified quote.
