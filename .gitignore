@@ -36,3 +36,7 @@ eval/runs/
 
 # Demo page build (GitHub Pages)
 demo/dist/
+
+# Private notes and instructions (plan, CV text, test steps): never published
+notes/
+CLAUDE.local.md
