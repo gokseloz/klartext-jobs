@@ -9,6 +9,9 @@ describe('maskContacts', () => {
     ['Tel: 0911 / 123 45-67', 'Tel: [phone]'],
     ['call 0049 (89) 12345678 today', 'call [phone] today'],
     ['Mobil 0170-1234567.', 'Mobil [phone].'],
+    ['+49-1573-1234567', '[phone]'],
+    ['Tel. 0911/1234567', 'Tel. [phone]'],
+    ['Tel. 01/2345 6789', 'Tel. [phone]'], // starts like a month/year, but the rest is digits too
   ])('%s', (input, expected) => {
     expect(maskContacts(input)).toBe(expected);
   });
@@ -21,6 +24,12 @@ describe('maskContacts', () => {
     '2020-2024 bei Siemens',
     'Gehalt 0 - 100',
     'Room 0.5',
+    // Role dates in CVs
+    '06/2023 - 05/2025',
+    '01/2020-12/2021',
+    '06/21 - 09/23',
+    '06/2023 – Present',
+    '10/2018 - 12/2019 Working Student',
   ])('leaves "%s" alone', (input) => {
     expect(maskContacts(input)).toBe(input);
   });
