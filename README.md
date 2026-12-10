@@ -85,7 +85,7 @@ content script ──job text──▶ cache? ──no──▶ mask contacts �
 - `demo/`: the static demo page (GitHub Pages). Saved analyses of synthetic postings ([`scripts/demo-data.ts`](scripts/demo-data.ts) takes them from an eval run), a made-up profile and history; the score, notices and report are computed in the page.
 - `entrypoints/`: background, LinkedIn and StepStone content scripts, side panel, settings page with the profile form.
 
-The model only extracts. Everything that decides something is code: the quote check, the "posting is in German → German is implicitly needed" rule, the jargon list, the agency list, the Blue Card check, the history notices, the fit score.
+The model only extracts. Everything that decides something is code: the quote check, the "posting is in German → German is implicitly needed" rule, the German level from the quoted wording ("sehr gute Deutschkenntnisse" = C1), the jargon list, the agency list, the Blue Card check, the history notices, the fit score.
 
 Model: Claude Haiku 5.5 with thinking off and low effort, chosen by the [eval](eval/README.md): as accurate as more thinking, at ~$0.0003 and ~2 s per job. The fixed part of the prompt (~3.6K tokens) is cached.
 

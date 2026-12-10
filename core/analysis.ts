@@ -1,6 +1,7 @@
 import { agencyVerdict, type AgencyVerdict } from './agencies';
 import { findJargon, type JargonHit } from './jargon';
 import { detectLanguage, type PostingLanguage } from './language';
+import { germanLevelInQuotes } from './levels';
 import { parseJobHeader } from './linkedin';
 import { maskContacts } from './mask';
 import { quoteChecker } from './quotes';
@@ -99,6 +100,10 @@ export function checkExtraction(x: Extraction, text: string): Omit<JobAnalysis, 
  * comes with evidence, and that evidence must be found in the posting.
  * When the model says "implicit" itself for a German posting but cites nothing
  * found in it, the same rule is the reason shown.
+ *
+ * The level is read by code from the verified quotes when they state one
+ * ("sehr gute Deutschkenntnisse" = C1): the model sometimes reads the same
+ * wording as another level, and the level drives the fit score.
  */
 export function germanVerdict(
   german: Extraction['german'],
@@ -106,12 +111,15 @@ export function germanVerdict(
   found: (quote: string) => boolean,
 ): GermanVerdict {
   const evidence = german.evidence.map((quote) => ({ quote, verified: found(quote) }));
-  const saysNotNeeded = evidence.some((e) => e.verified);
-  if (german.requirement === 'none' && postingLanguage === 'de' && !saysNotNeeded) {
+  const verified = evidence.filter((e) => e.verified);
+  if ((german.requirement === 'none' || german.requirement === 'implicit') && postingLanguage === 'de' && verified.length === 0) {
     return { requirement: 'implicit', level: german.level, evidence, rule: 'The posting is written in German.' };
   }
-  if (german.requirement === 'implicit' && postingLanguage === 'de' && !saysNotNeeded) {
-    return { requirement: 'implicit', level: german.level, evidence, rule: 'The posting is written in German.' };
+  if (german.requirement !== 'none') {
+    const stated = germanLevelInQuotes(verified.map((e) => e.quote));
+    if (stated && stated.level !== german.level) {
+      return { requirement: german.requirement, level: stated.level, evidence, rule: `Read as ${stated.level} from "${stated.phrase.toLowerCase()}".` };
+    }
   }
   return { requirement: german.requirement, level: german.level, evidence, rule: null };
 }

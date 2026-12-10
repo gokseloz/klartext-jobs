@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { LlmProvider, LlmUsage } from './llm/provider';
+import { statedLevel } from './levels';
 import { maskContacts } from './mask';
 import { Contract, LanguageLevel, Seniority, Workplace } from './schema';
 
@@ -77,18 +78,6 @@ Rules:
 
 export const cvPrompt = (cv: string) => `<cv>\n${cv}\n</cv>`;
 
-// Common ways to state a level, checked in order (longer phrases first:
-// "limited working proficiency" before "working proficiency"). LinkedIn's
-// five-step scale is the most common source of CV text.
-const LEVEL_PHRASES: [RegExp, Level][] = [
-  [/\b(native|mother tongue|muttersprache|bilingual)/i, 'native'],
-  [/\b(full professional|fluent|fließend|fliessend|verhandlungssicher|business)/i, 'C1'],
-  [/\b(sehr gut|advanced)/i, 'C1'],
-  [/\b(limited working|intermediate|conversational|mittel)/i, 'B1'],
-  [/\b(professional working|good|gut|fortgeschritten)/i, 'B2'],
-  [/\b(elementary|basic|beginner|grundkenntnisse|grundlagen)/i, 'A2'],
-];
-
 /**
  * The level for a stated wording: a CEFR code if the text has one, else the
  * phrase table, else the model's reading. Code first, so that the same
@@ -96,9 +85,7 @@ const LEVEL_PHRASES: [RegExp, Level][] = [
  */
 export function languageLevel({ asWritten, level }: { asWritten: string | null; level: Level | null }): Level | null {
   if (!asWritten) return level;
-  const cefr = /\b([ABC][12])\b/i.exec(asWritten)?.[1];
-  if (cefr) return cefr.toUpperCase() as Level;
-  return LEVEL_PHRASES.find(([re]) => re.test(asWritten))?.[1] ?? level;
+  return statedLevel(asWritten)?.level ?? level;
 }
 
 const monthIndex = (ym: string) => {

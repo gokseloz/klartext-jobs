@@ -123,6 +123,19 @@ describe('germanVerdict', () => {
     expect(germanVerdict({ requirement: 'implicit', level: null, evidence: ['Kundenkontakt'] }, 'de', found).rule).toBeNull();
     expect(germanVerdict({ requirement: 'implicit', level: null, evidence: [] }, 'en', found).rule).toBeNull();
   });
+
+  it('reads the level from a verified quote when the model reads it differently', () => {
+    const quote = 'Sehr gute Deutsch- und Englischkenntnisse';
+    expect(germanVerdict({ requirement: 'required', level: 'native', evidence: [quote] }, 'de', found)).toMatchObject({
+      requirement: 'required',
+      level: 'C1',
+      rule: 'Read as C1 from "sehr gut".',
+    });
+    // Same level: no rule. Unverified quote or "none": the model's answer stays.
+    expect(germanVerdict({ requirement: 'required', level: 'C1', evidence: [quote] }, 'de', found).rule).toBeNull();
+    expect(germanVerdict({ requirement: 'required', level: 'native', evidence: [quote] }, 'de', () => false).level).toBe('native');
+    expect(germanVerdict({ requirement: 'none', level: null, evidence: ['Deutsch B2 nicht erforderlich'] }, 'en', found).level).toBeNull();
+  });
 });
 
 describe('checkExtraction: agency', () => {

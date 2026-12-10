@@ -66,3 +66,14 @@ The StepStone content script writes the page in the same shape as LinkedIn's top
 | Prompt v3, StepStone cases | 100% | 100% | 100% |
 
 Cost: ~$0.01. On two real StepStone ads in the test browser the card was right, and the agency ad came back `recruitment_agency` with "Arbeitnehmerüberlassung" from the header as the verified quote.
+
+## German level from the wording (10.12.2026)
+
+On a real StepStone ad the model read "Sehr gute Deutsch- und Englischkenntnisse" as `native`, though the prompt says "sehr gute" = C1. The level now comes from code when a verified German quote states one: a CEFR code, else the phrase table the profile already used for CVs ([`core/levels.ts`](../core/levels.ts)), read only from the clause that names German ("Fließendes Englisch und gute Deutschkenntnisse" = B2). The card says so: `Read as C1 from "sehr gut".` The `stepstone-agency-aue` case now expects C1.
+
+| Run (`off`, 3 reps) | Fields | German level | Private set |
+| --- | --- | --- | --- |
+| 28 cases, level from code | 100% (99–100%) | 100% (48/48) | 100% |
+
+The rule changed the level in 3 of 87 analyses, all in `held-out-salary-monthly`: "Gute Deutschkenntnisse" came back as another level and was set to the expected B2. The one remaining miss is unrelated (`salary-up-to`, German `implicit` instead of `none`, 1 of 3). Cost: ~$0.03.
+
