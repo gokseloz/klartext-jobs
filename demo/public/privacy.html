@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Klartext Jobs: privacy policy</title>
+    <style>
+      body { font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #1f2328; }
+      h1 { font-size: 1.6rem; margin-bottom: 0.2rem; }
+      h2 { font-size: 1.15rem; margin-top: 2rem; }
+      code { background: #f3f4f6; padding: 0 4px; border-radius: 4px; }
+      .muted { color: #59636e; }
+      @media (prefers-color-scheme: dark) {
+        body { background: #0d1117; color: #e6edf3; }
+        code { background: #21262d; }
+        .muted { color: #9198a1; }
+        a { color: #4493f8; }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Klartext Jobs: privacy policy</h1>
+    <p class="muted">Last updated: 10 December 2026. Applies to the Chrome extension “Klartext Jobs”.</p>
+
+    <p>
+      Klartext Jobs has no server. It does not collect, sell or share your data, has no analytics and no tracking.
+      Everything it keeps stays in your browser. The only data that leaves your browser goes to Anthropic’s API, with
+      your own API key, when you ask for an analysis.
+    </p>
+
+    <h2>What is sent, and where</h2>
+    <ul>
+      <li>
+        <strong>The job posting you open</strong> on LinkedIn or StepStone (title, company, the site’s header facts and
+        the description) is sent to <code>api.anthropic.com</code> to be analysed. Before it is sent, the site’s own
+        widgets (for example the names of the hiring team on LinkedIn) are removed, and email addresses and phone
+        numbers are replaced with <code>[email]</code> and <code>[phone]</code>. The side panel shows the exact text
+        that was sent.
+      </li>
+      <li>
+        <strong>Your CV</strong> is sent to <code>api.anthropic.com</code> once, when you click “Read my CV” in the
+        settings, with email addresses and phone numbers masked, to draft your profile. A PDF is read in your browser;
+        only the text read from it is sent, and you see that text before you send it. The CV text is not stored.
+      </li>
+      <li>
+        Requests go directly from the extension to Anthropic with the API key you enter. They are processed under
+        <a href="https://www.anthropic.com/legal/privacy">Anthropic’s privacy policy</a> and terms for API customers.
+        The developer of Klartext Jobs never receives them.
+      </li>
+    </ul>
+
+    <h2>What is stored in your browser</h2>
+    <ul>
+      <li>Your Anthropic API key (<code>chrome.storage.local</code>, not synced). Only the extension’s background script reads it; web pages cannot.</li>
+      <li>Your profile: skills, experience, language levels and job preferences you enter or draft from your CV.</li>
+      <li>Your settings, for example whether jobs are analysed automatically.</li>
+      <li>A history of the jobs you opened: site, job ID, link, title, company, dates, and whether you marked it as applied.</li>
+      <li>The analyses of those jobs, so that a job you saw before costs nothing.</li>
+      <li>The text of the job open in each tab, in session storage only: it is gone when the browser closes.</li>
+    </ul>
+    <p>
+      None of this is sent anywhere. In the settings, “Delete history and cached analyses” removes the job history and
+      the analyses, and “Delete profile” removes the profile. Uninstalling the extension removes everything.
+    </p>
+
+    <h2>Permissions</h2>
+    <ul>
+      <li><code>storage</code>: to keep the data listed above in your browser.</li>
+      <li><code>sidePanel</code>: to show the analysis next to the job.</li>
+      <li>Access to <code>api.anthropic.com</code>: to send the analysis requests described above.</li>
+      <li>
+        Content scripts on <code>www.linkedin.com</code> and StepStone job pages
+        (<code>www.stepstone.de/stellenangebote--*</code>): to read the job you open. They only read the page; they
+        never click, scroll or submit anything.
+      </li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>
+      Questions or requests: open an issue at
+      <a href="https://github.com/gokseloz/klartext-jobs/issues">github.com/gokseloz/klartext-jobs</a>. The source code
+      is public, so every statement on this page can be checked.
+    </p>
+  </body>
+</html>

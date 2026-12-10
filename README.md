@@ -92,6 +92,8 @@ Model: Claude Haiku 5.5 with thinking off and low effort, chosen by the [eval](e
 
 ## Privacy: what is sent
 
+The full [privacy policy](https://gokseloz.github.io/klartext-jobs/privacy.html) is also linked from the Chrome Web Store listing.
+
 - Only the text of the job you open, and only to `api.anthropic.com`, with your own API key.
 - LinkedIn's widgets (hiring team names, Premium upsell) are removed first, and on StepStone only the employer's sections are read (not StepStone's own salary estimate or commute widget); email addresses and phone numbers are replaced with `[email]` and `[phone]`. The side panel shows the exact text that was sent.
 - Results are cached in the browser per job, prompt version and model, so a job you saw before costs nothing. Results of older prompt versions are deleted.

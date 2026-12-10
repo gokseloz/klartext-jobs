@@ -1,6 +1,6 @@
 {
   "name": "klartext-jobs",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "private": true,
   "description": "German job ads, decoded. A Chrome extension for internationals job hunting in Germany.",
   "type": "module",
