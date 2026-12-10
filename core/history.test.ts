@@ -100,6 +100,8 @@ describe('companyKey and titleKey', () => {
     ['Siemens Healthineers AG', 'siemens healthineers'],
     ['Müller Group', 'muller'],
     ['GmbH', ''],
+    ['FERCHAU – Connecting People and Technologies', 'ferchau'],
+    ['Mercedes-Benz Tech Innovation GmbH', 'mercedes benz tech innovation'],
   ])('company %s → %s', (name, key) => {
     expect(companyKey(name)).toBe(key);
   });
@@ -160,6 +162,46 @@ describe('historyNotices', () => {
     expect(notices(h, 'new')).toEqual([
       expect.objectContaining({ kind: 'repost', tone: 'warn', text: 'Looks like a new posting of a job you applied to on 2 Dec.' }),
     ]);
+  });
+
+  describe('the same job on another site', () => {
+    const onStepStone = (h: History, jobId: string, at: number, company = 'Acme – Engineering for People', title = 'Senior Engineer (m/w/d)') =>
+      recordSeen(h, {
+        site: 'stepstone',
+        jobId,
+        url: `https://www.stepstone.de/stellenangebote--x--${jobId}-inline.html`,
+        text: `${company}\n${title}\nNürnberg · Feste Anstellung · 3 days ago\n\nWir bauen Dinge.`,
+        seenAt: at,
+      });
+
+    it('says where it was opened, instead of "posted again"', () => {
+      let h = visit({}, '1', T0, 'Acme GmbH', 'Senior Engineer');
+      h = onStepStone(h, '1', T0 + DAY);
+      expect(historyNotices(h['stepstone:1']!, h)).toEqual([
+        expect.objectContaining({
+          kind: 'otherSite',
+          tone: 'info',
+          text: 'You opened this job on LinkedIn on 1 Dec.',
+          jobs: [expect.objectContaining({ url: 'https://www.linkedin.com/jobs/view/1/' })],
+        }),
+      ]);
+    });
+
+    it('warns when it was applied to there', () => {
+      let h = onStepStone({}, '9', T0);
+      h = setApplied(h, 'stepstone:9', T0 + DAY);
+      h = visit(h, '2', T0 + 3 * DAY);
+      expect(notices(h, '2')).toEqual([
+        expect.objectContaining({ kind: 'otherSite', tone: 'warn', text: 'You applied to this job on StepStone on 2 Dec.' }),
+      ]);
+    });
+
+    it('still finds a repost on the same site', () => {
+      let h = visit({}, 'old', T0);
+      h = onStepStone(h, '9', T0 + DAY);
+      h = visit(h, 'new', T0 + 10 * DAY);
+      expect(notices(h, 'new').map((n) => n.kind)).toEqual(['otherSite', 'repost']);
+    });
   });
 
   it('lists other jobs at the company: applied ones as a warning', () => {

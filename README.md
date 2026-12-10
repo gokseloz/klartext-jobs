@@ -41,8 +41,9 @@ Every fact carries a quote from the ad. The quote is searched for in the ad text
 The extension remembers the jobs you open, in the browser only, and tells you what you would otherwise forget:
 
 - "You opened this job before (2 times), last on 3 Dec." and "You applied to this job on 5 Dec." (a **Mark as applied** button in the panel).
-- "You applied to another job at Brightwave SE." and "You opened 2 other jobs at Brightwave SE.", with links. Company names are compared without legal forms ("Brightwave SE" = "Brightwave").
+- "You applied to another job at Brightwave SE." and "You opened 2 other jobs at Brightwave SE.", with links. Company names are compared without legal forms and taglines ("Brightwave SE" = "Brightwave – Engineering for People" = "Brightwave").
 - **Reposts**: LinkedIn's own "Reposted 2 weeks ago", and the same title at the same company under a new job ID ("Senior Engineer (m/w/d)" = "Senior Engineer (all genders)").
+- **The same job on another site**: "You applied to this job on LinkedIn on 5 Dec." when you open it on StepStone, and the other way round. The market report counts it once.
 
 Company, title and the posting age come from the job site's header, read by code ([`core/linkedin.ts`](core/linkedin.ts), [`core/stepstone.ts`](core/stepstone.ts)), so the history works with auto-analysis off too. The rules are in [`core/history.ts`](core/history.ts). The settings page shows what is stored and deletes it in one click.
 

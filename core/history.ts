@@ -88,9 +88,12 @@ function prune(history: History): History {
 // "Brightwave SE" = "Brightwave", "Acme Mobility GmbH & Co. KG" = "Acme Mobility".
 const LEGAL_FORMS = new Set(['gmbh', 'ag', 'se', 'kg', 'kgaa', 'co', 'mbh', 'ug', 'ev', 'inc', 'ltd', 'llc', 'plc', 'bv', 'nv', 'sa', 'sarl', 'group', 'gruppe', 'holding', 'germany', 'deutschland']);
 
+// A tagline after a spaced dash or bar: "Acme – People and Technologies" = "Acme".
+const TAGLINE = /\s+[-–—|]\s+.*$/;
+
 /** Comparable company name, or "" if there is nothing left. */
 export const companyKey = (name: string | null) =>
-  name ? words(name).filter((w) => !LEGAL_FORMS.has(w)).join(' ') : '';
+  name ? words(name.replace(TAGLINE, '')).filter((w) => !LEGAL_FORMS.has(w)).join(' ') : '';
 
 // "(m/w/d)", "(all genders)", "(f/m/x)": German postings add them, reposts may not.
 const GENDER_TAG = /\((?:[mwfdxi]\s*\/\s*)+[mwfdxi]\)|\(all genders\)|\(gn\)|\*\s*in\b/gi;
@@ -99,7 +102,7 @@ const GENDER_TAG = /\((?:[mwfdxi]\s*\/\s*)+[mwfdxi]\)|\(all genders\)|\(gn\)|\*\
 export const titleKey = (title: string | null) => (title ? words(title.replace(GENDER_TAG, ' ')).join(' ') : '');
 
 export type Notice = {
-  kind: 'applied' | 'seen' | 'linkedinRepost' | 'repost' | 'appliedCompany' | 'seenCompany';
+  kind: 'applied' | 'seen' | 'linkedinRepost' | 'otherSite' | 'repost' | 'appliedCompany' | 'seenCompany';
   /** warn: the user likely wants to know before going on. info: context. */
   tone: 'warn' | 'info';
   text: string;
@@ -108,6 +111,8 @@ export type Notice = {
 };
 
 const MAX_LISTED = 5;
+
+const SITE_NAMES: Record<SeenJob['site'], string> = { linkedin: 'LinkedIn', stepstone: 'StepStone' };
 
 /**
  * What the user should know about this job from their own history. `record` is
@@ -140,12 +145,31 @@ export function historyNotices(record: JobRecord, history: History): Notice[] {
 
   const company = companyKey(record.company);
   if (!company) return notices;
-  const others = Object.values(history).filter((r) => r.jobId !== record.jobId && companyKey(r.company) === company);
+  const others = Object.values(history).filter((r) => recordKey(r) !== recordKey(record) && companyKey(r.company) === company);
 
-  // Same title at the same company under a new ID: posted again.
   const title = titleKey(record.title);
-  const same = title ? others.filter((r) => titleKey(r.title) === title) : [];
-  const rest = others.filter((r) => !same.includes(r));
+  const sameTitle = title ? others.filter((r) => titleKey(r.title) === title) : [];
+  const rest = others.filter((r) => !sameTitle.includes(r));
+
+  // Same title at the same company on another job site: the same job, not a new posting.
+  const elsewhere = sameTitle.filter((r) => r.site !== record.site);
+  if (elsewhere.length > 0) {
+    const latest = (rs: JobRecord[], at: (r: JobRecord) => number) => rs.reduce((a, b) => (at(b) > at(a) ? b : a));
+    const applied = elsewhere.filter((r) => r.appliedAt !== null);
+    const appliedLast = applied.length > 0 ? latest(applied, (r) => r.appliedAt!) : null;
+    const seenLast = latest(elsewhere, (r) => r.lastSeenAt);
+    notices.push({
+      kind: 'otherSite',
+      tone: appliedLast ? 'warn' : 'info',
+      text: appliedLast
+        ? `You applied to this job on ${SITE_NAMES[appliedLast.site]} on ${day(appliedLast.appliedAt!)}.`
+        : `You opened this job on ${SITE_NAMES[seenLast.site]} on ${day(seenLast.lastSeenAt)}.`,
+      jobs: listed(elsewhere, (r) => r.appliedAt ?? r.lastSeenAt),
+    });
+  }
+
+  // Same title at the same company under a new ID on the same site: posted again.
+  const same = sameTitle.filter((r) => r.site === record.site);
   if (same.length > 0) {
     const applied = same.filter((r) => r.appliedAt !== null);
     notices.push({

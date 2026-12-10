@@ -137,7 +137,7 @@ export function MarketReport({ report: r }: { report: Report }) {
 
 function openedText(r: Report) {
   const parts = [`${r.opened} opened`];
-  if (r.merged > 0) parts.push(`${r.merged} ${r.merged === 1 ? 'repost' : 'reposts'} counted once`);
+  if (r.merged > 0) parts.push(`${r.merged} ${r.merged === 1 ? 'duplicate' : 'duplicates'} counted once (reposts, other sites)`);
   if (r.applied > 0) parts.push(`${r.applied} applied`);
   return parts.join(' · ');
 }
