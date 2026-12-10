@@ -35,7 +35,8 @@ const AGO = /^(?:(re)?posted )?(\d+ (?:minute|hour|day|week|month|year)s? ago)$/
  * The top card of the job pane: company, title, then one line like
  * "Nuremberg, Bavaria, Germany · Reposted 5 days ago · 19 people clicked apply".
  * Returns nulls for anything that doesn't have this shape, so a LinkedIn
- * redesign makes the header unknown instead of wrong.
+ * redesign makes the header unknown instead of wrong. StepStone's text is
+ * written in the same shape (see `stepstoneText`).
  */
 export function parseJobHeader(text: string): JobHeader {
   const lines = text

@@ -238,7 +238,7 @@ function Report({ history, profile }: { history: History; profile: Profile }) {
         </div>
       </div>
       <p className="small muted">
-        In the extension: the jobs you opened on LinkedIn and their analyses, all in your browser. No extra API calls: the
+        In the extension: the jobs you opened on LinkedIn and StepStone and their analyses, all in your browser. No extra API calls: the
         numbers describe your own search, not the whole market.
       </p>
       <MarketReport report={report} />

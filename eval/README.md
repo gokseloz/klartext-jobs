@@ -10,7 +10,7 @@ ANTHROPIC_API_KEY=… npm run eval -- --private --report   # also eval/private/,
 
 ## How it works
 
-- **Cases** ([cases.ts](cases.ts)): 26 synthetic postings, each testing one thing: the four German classes, CEFR levels, salary formats (`65.000 – 80.000 €`, `€65-85k`, `up to 85K`, hourly, monthly, salary only in LinkedIn's header chip), remote/hybrid/on-site, a header chip that contradicts the description, agency and fixed-term postings, a posting with almost no information, and a prompt injection. Companies and people are made up.
+- **Cases** ([cases.ts](cases.ts)): 28 synthetic postings, each testing one thing: the four German classes, CEFR levels, salary formats (`65.000 – 80.000 €`, `€65-85k`, `up to 85K`, hourly, monthly, salary only in LinkedIn's header chip), remote/hybrid/on-site, a header chip that contradicts the description, agency and fixed-term postings, a posting with almost no information, a prompt injection, and two in StepStone's format. Companies and people are made up.
 - **Only unambiguous fields are graded.** If two careful readers could disagree on a field, it is left out of `expect`, so a miss is a real miss.
 - **The runner** ([run.ts](run.ts)) calls `analyzeJob`, the same function the extension uses, so the German rule and the quote check are part of what is measured. It checks that the response came from the model asked for, has a per-case timeout, and keeps attempts that produced no answer (API error, timeout) out of the scores.
 - **The grader** ([grade.ts](grade.ts)) is code, not an LLM: exact comparisons, skill names normalised (`Node.js` = `NodeJS`, but `Java` ≠ `JavaScript` and `C` ≠ `C++`).
@@ -56,3 +56,13 @@ New field `hiringParty` (direct employer / recruitment agency / unspecified) for
 | Prompt v3, 26 cases | 99% | 96% (23/24) | 100% |
 
 The one miss: the consultancy came back `unspecified` once, which shows nothing on the card. Cost of the run: ~$0.03. On a real LinkedIn posting from a recruiter ("I'm hiring … on behalf of an exciting AI start-up") the model said `recruitment_agency` with a verified quote.
+
+## StepStone (10.12.2026)
+
+The StepStone content script writes the page in the same shape as LinkedIn's top card: company, title, then StepStone's header facts in German ("Erlangen · Arbeitnehmerüberlassung · Homeoffice möglich, Vollzeit · 1 week ago"), then the employer's sections. StepStone's own salary estimate is left out: it is not from the employer. Two cases in this shape, prompt unchanged (v3): a staffing agency that only the header's contract type and "bei unserem Kunden" give away (`stepstone-agency-aue`), and an English remote ad under German header facts (`stepstone-en-remote`).
+
+| Run (2 cases, 3 reps) | low | off | medium |
+| --- | --- | --- | --- |
+| Prompt v3, StepStone cases | 100% | 100% | 100% |
+
+Cost: ~$0.01. On two real StepStone ads in the test browser the card was right, and the agency ad came back `recruitment_agency` with "Arbeitnehmerüberlassung" from the header as the verified quote.

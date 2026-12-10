@@ -26,7 +26,7 @@ export default defineBackground(() => {
   const analyzer = createAnalyzer({
     model: DEFAULT_MODEL,
     getProvider,
-    // LinkedIn's header usually names the job already; this covers when it can't be read.
+    // The job site's header usually names the job already; this covers when it can't be read.
     onAnalysis: async (a) => void (await writeHistory((h) => recordNames(h, recordKey(a), a))),
   });
 
@@ -39,7 +39,7 @@ export default defineBackground(() => {
 
   browser.runtime.onMessage.addListener((message: Message, sender, sendResponse) => {
     switch (message?.type) {
-      // The LinkedIn content script reports each job the user opens.
+      // The LinkedIn and StepStone content scripts report each job the user opens.
       case 'job:seen': {
         const tabId = sender.tab?.id;
         if (tabId === undefined) return;

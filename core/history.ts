@@ -11,7 +11,7 @@ export type JobRecord = {
   site: SeenJob['site'];
   jobId: string;
   url: string;
-  /** From LinkedIn's header, or the analysis when the header can't be read. */
+  /** From the job site's header, or the analysis when the header can't be read. */
   title: string | null;
   company: string | null;
   firstSeenAt: number;

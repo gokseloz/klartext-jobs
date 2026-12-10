@@ -122,7 +122,7 @@ export default function App() {
       </div>
 
       {!job ? (
-        <p className="muted">Open a job on LinkedIn to see it here.</p>
+        <p className="muted">Open a job on LinkedIn or StepStone to see it here.</p>
       ) : (
         <>
           <HistoryNotices job={job} history={history} />
@@ -237,6 +237,5 @@ function Skeleton() {
   );
 }
 
-// LinkedIn's first line is the company, the title comes in the document title;
-// here the first non-empty line is good enough as a label.
+// The first line is the company on both sites; good enough as a label here.
 const titleOf = (job: SeenJob) => job.text.split('\n').find((line) => line.trim()) ?? `Job ${job.jobId}`;

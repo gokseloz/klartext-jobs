@@ -14,7 +14,7 @@ export default defineConfig({
   manifest: {
     name: 'Klartext Jobs',
     version,
-    description: 'German job ads, decoded. Explains the LinkedIn job you open, for internationals job hunting in Germany.',
+    description: 'German job ads, decoded. Explains the LinkedIn or StepStone job you open, for internationals job hunting in Germany.',
     permissions: ['sidePanel', 'storage'],
     // The background calls Anthropic's API with the user's own key.
     host_permissions: ['https://api.anthropic.com/*'],

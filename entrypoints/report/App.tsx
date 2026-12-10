@@ -49,7 +49,7 @@ export default function App() {
         </div>
       </div>
       <p className="small muted">
-        From the jobs you opened on LinkedIn and their analyses, all in this browser. No extra API calls: the numbers
+        From the jobs you opened on LinkedIn and StepStone and their analyses, all in this browser. No extra API calls: the numbers
         describe your own search, not the whole market.
       </p>
       {report ? <MarketReport report={report} /> : <p className="muted">Loading…</p>}

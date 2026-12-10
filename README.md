@@ -24,7 +24,7 @@ Bring your own Anthropic API key: an analysis costs about $0.0003 and takes abou
 
 <img src="docs/card.png" alt="Side panel for a German posting: fit score 70 with its reasons, German implicitly needed because the posting is in German, salary, Blue Card check, matched skills and German terms explained" width="300" align="right">
 
-Open a job on LinkedIn and the side panel shows:
+Open a job on LinkedIn or StepStone and the side panel shows:
 
 - **Fit score** from 0 to 100 against your profile, with every point explained: "−30 German C1 required, you have B1", "−19 Missing 5 of 9 must-haves: Java, Python, …". Skills you have are ticked on the card.
 - **German requirement** in four classes, with the sentences that prove it: required (with level), nice to have, implicit (e.g. the ad is written in German) or not needed.
@@ -44,7 +44,7 @@ The extension remembers the jobs you open, in the browser only, and tells you wh
 - "You applied to another job at Brightwave SE." and "You opened 2 other jobs at Brightwave SE.", with links. Company names are compared without legal forms ("Brightwave SE" = "Brightwave").
 - **Reposts**: LinkedIn's own "Reposted 2 weeks ago", and the same title at the same company under a new job ID ("Senior Engineer (m/w/d)" = "Senior Engineer (all genders)").
 
-Company, title and the posting age come from LinkedIn's header, read by code ([`core/linkedin.ts`](core/linkedin.ts)), so the history works with auto-analysis off too. The rules are in [`core/history.ts`](core/history.ts). The settings page shows what is stored and deletes it in one click.
+Company, title and the posting age come from the job site's header, read by code ([`core/linkedin.ts`](core/linkedin.ts), [`core/stepstone.ts`](core/stepstone.ts)), so the history works with auto-analysis off too. The rules are in [`core/history.ts`](core/history.ts). The settings page shows what is stored and deletes it in one click.
 
 ## Market report
 
@@ -74,16 +74,16 @@ No API call and no crawling: it reads the history and the cached analyses alread
 ## How it works
 
 ```
-LinkedIn tab                 background (service worker)                side panel
+job site tab                background (service worker)                side panel
 content script ──job text──▶ cache? ──no──▶ mask contacts ─▶ Claude Haiku ─▶ check quotes ─▶ storage ──▶ card
 (reads, never clicks)                                         (structured output)  German rule, jargon
 ```
 
-- `core/`: plain TypeScript, tested with Vitest. Schema (`schema.ts`), prompt (`prompt.ts`), masking (`mask.ts`), PDF to text (`pdf.ts`), quote check (`quotes.ts`), language detection (`language.ts`), jargon dictionary (`jargon.ts`), analysis pipeline (`analysis.ts`), profile from a CV (`profile.ts`), skill matching (`skills.ts`), fit score (`score.ts`), job history and notices (`history.ts`), market report (`report.ts`), agency list (`agencies.ts`), Blue Card thresholds (`bluecard.ts`), LLM provider (`llm/`, one `extract(prompt, schema)` call for jobs and CVs).
+- `core/`: plain TypeScript, tested with Vitest. Site adapters (`linkedin.ts`, `stepstone.ts`: job ID, header, page text), schema (`schema.ts`), prompt (`prompt.ts`), masking (`mask.ts`), PDF to text (`pdf.ts`), quote check (`quotes.ts`), language detection (`language.ts`), jargon dictionary (`jargon.ts`), analysis pipeline (`analysis.ts`), profile from a CV (`profile.ts`), skill matching (`skills.ts`), fit score (`score.ts`), job history and notices (`history.ts`), market report (`report.ts`), agency list (`agencies.ts`), Blue Card thresholds (`bluecard.ts`), LLM provider (`llm/`, one `extract(prompt, schema)` call for jobs and CVs).
 - `lib/`: extension storage, the analyzer (cache, one API call per job at a time) and the history writer (the background is the only writer, updates are queued).
 - `components/`: the card, the fit score, the history notices and the market report. Pure React, no extension APIs: the [demo page](demo/) renders the same components.
 - `demo/`: the static demo page (GitHub Pages). Saved analyses of synthetic postings ([`scripts/demo-data.ts`](scripts/demo-data.ts) takes them from an eval run), a made-up profile and history; the score, notices and report are computed in the page.
-- `entrypoints/`: background, LinkedIn content script, side panel, settings page with the profile form.
+- `entrypoints/`: background, LinkedIn and StepStone content scripts, side panel, settings page with the profile form.
 
 The model only extracts. Everything that decides something is code: the quote check, the "posting is in German → German is implicitly needed" rule, the jargon list, the agency list, the Blue Card check, the history notices, the fit score.
 
@@ -92,15 +92,15 @@ Model: Claude Haiku 5.5 with thinking off and low effort, chosen by the [eval](e
 ## Privacy: what is sent
 
 - Only the text of the job you open, and only to `api.anthropic.com`, with your own API key.
-- LinkedIn's widgets (hiring team names, Premium upsell) are removed first; email addresses and phone numbers are replaced with `[email]` and `[phone]`. The side panel shows the exact text that was sent.
+- LinkedIn's widgets (hiring team names, Premium upsell) are removed first, and on StepStone only the employer's sections are read (not StepStone's own salary estimate or commute widget); email addresses and phone numbers are replaced with `[email]` and `[phone]`. The side panel shows the exact text that was sent.
 - Results are cached in the browser per job, prompt version and model, so a job you saw before costs nothing. Results of older prompt versions are deleted.
 - The job history (job ID, title, company, dates, "applied") stays in `chrome.storage.local` and is never sent anywhere.
 - Your CV is sent once when you click "Read my CV", with emails and phone numbers masked, and is not stored. Only the profile is kept, in `chrome.storage.local`. A PDF never leaves the browser: only the text read from it is sent, and you see it before you send it. Role dates such as "06/2023 - 05/2025" are not taken for phone numbers.
-- The key is kept in `chrome.storage.local` (not synced). Only the background script reads it and calls the API; LinkedIn pages can't access extension storage. The Anthropic SDK needs `dangerouslyAllowBrowser: true` for this: there is no backend, and the key is the user's own.
+- The key is kept in `chrome.storage.local` (not synced). Only the background script reads it and calls the API; job sites can't access extension storage. The Anthropic SDK needs `dangerouslyAllowBrowser: true` for this: there is no backend, and the key is the user's own.
 
 ## Eval
 
-The extraction is measured on [26 synthetic postings](eval/cases.ts), each testing one thing (an English ad that needs fluent German, salary formats, a header chip that contradicts the description, an agency post, a prompt injection …), and on real postings kept out of the repo. The grader is code, not an LLM. Latest run ([report](eval/REPORT.md), prompt v3, 3 reps):
+The extraction is measured on [28 synthetic postings](eval/cases.ts), each testing one thing (an English ad that needs fluent German, salary formats, a header chip that contradicts the description, an agency post, a prompt injection …), and on real postings kept out of the repo. The grader is code, not an LLM. Latest full run ([report](eval/REPORT.md), prompt v3, 3 reps, before the two StepStone cases were added):
 
 | Set | Fields correct | Stack | Quotes verified | Cost per analysis | Median time |
 | --- | --- | --- | --- | --- | --- |
@@ -119,7 +119,7 @@ nvm use && npm install && npm run build
 
 `chrome://extensions` → Developer mode → Load unpacked → `.output/chrome-mv3`. Then open the extension's settings, add an [Anthropic API key](https://console.anthropic.com/settings/keys) and paste your CV (or pick the PDF) for the profile.
 
-Limits: LinkedIn only; the interface and the analysis are in English (quotes stay in the ad's language); the market report describes your own search, not the market.
+Limits: LinkedIn and StepStone (stepstone.de) only; the interface and the analysis are in English (quotes stay in the ad's language); the market report describes your own search, not the market.
 
 ## Development
 
@@ -135,7 +135,7 @@ Load `.output/chrome-mv3-dev` in `chrome://extensions` (Developer mode → Load 
 - `npm run build:test`: production build with a fourth version part that changes every minute. Chrome keeps running the cached service worker of an unpacked extension that is loaded again with the same version.
 - `ANTHROPIC_API_KEY=… npx tsx scripts/analyze.ts posting.txt`: run the analysis on a text file from the command line.
 - `ANTHROPIC_API_KEY=… npx tsx scripts/profile.ts cv.txt`: draft a profile from a CV text file or PDF; prints the roles behind the computed years. `npx tsx scripts/profile.ts cv.pdf --text` prints the text the extension reads from a PDF, without an API call.
-- `npm run eval`: field-by-field accuracy on 26 synthetic postings, see [eval/README.md](eval/README.md) and the latest [report](eval/REPORT.md).
+- `npm run eval`: field-by-field accuracy on 28 synthetic postings, see [eval/README.md](eval/README.md) and the latest [report](eval/REPORT.md).
 - `npm run demo`: the demo page with hot reload; `npm run demo:build` builds it to `demo/dist`. `npm run demo:data -- eval/runs/<run>` refreshes its data from an eval run.
 
 ## License

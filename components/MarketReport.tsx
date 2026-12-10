@@ -15,7 +15,7 @@ const jobsText = (n: number) => `${n} ${n === 1 ? 'job' : 'jobs'}`;
 
 export function MarketReport({ report: r }: { report: Report }) {
   if (r.opened === 0) {
-    return <p className="muted">No jobs yet{r.since !== null ? ' in this period' : ''}. Open jobs on LinkedIn and they show up here.</p>;
+    return <p className="muted">No jobs yet{r.since !== null ? ' in this period' : ''}. Open jobs on LinkedIn or StepStone and they show up here.</p>;
   }
   const n = r.analysed;
   const germanNeeded = r.german.required + r.german.implicit;

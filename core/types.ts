@@ -2,11 +2,11 @@ import type { Profile } from './profile';
 
 /** A job posting as the user saw it on a job site. */
 export type SeenJob = {
-  site: 'linkedin';
+  site: 'linkedin' | 'stepstone';
   /** The site's own ID for the posting, e.g. LinkedIn's `4498891475`. */
   jobId: string;
   url: string;
-  /** Visible text of the job detail pane: top card and description. */
+  /** Visible text of the job: header (company, title, facts and posting age) and description. */
   text: string;
   /** Epoch milliseconds. */
   seenAt: number;

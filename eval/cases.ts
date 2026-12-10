@@ -709,6 +709,73 @@ Good to know
     },
   },
 
+  // StepStone: the header is the shape stepstoneText writes (company, title,
+  // then StepStone's facts in German and the posting age), then the posting.
+  {
+    id: 'stepstone-agency-aue',
+    note: "StepStone ad from a staffing agency: only the header's contract type (Arbeitnehmerüberlassung) and \"bei unserem Kunden\" say so.",
+    text: `Fernhall Engineering – People and Technologies
+Softwareentwickler C++ bei Acme Medizintechnik (m/w/d)
+Erlangen · Arbeitnehmerüberlassung · Homeoffice möglich, Vollzeit · 1 week ago
+
+Du willst Medizintechnik voranbringen? Bei unserem Kunden, der Acme Medizintechnik AG in Erlangen, entwickelst du Software für bildgebende Systeme.
+
+Deine Aufgaben
+Entwicklung von Bildverarbeitungs-Software in C++ und Qt
+Pflege der Testautomatisierung mit GoogleTest
+
+Dein Profil
+Studium der Informatik oder vergleichbar
+Mehrjährige Erfahrung mit C++ und Qt
+Erfahrung mit Python von Vorteil
+Sehr gute Deutschkenntnisse
+
+Deine Benefits
+Unbefristeter Arbeitsvertrag
+Bis zu 2 Tage Homeoffice pro Woche`,
+    expect: {
+      hiringParty: 'recruitment_agency',
+      company: 'Fernhall',
+      location: ['Erlangen'],
+      workplace: 'hybrid',
+      salary: null,
+      german: { requirement: 'required' },
+      stack: { required: ['C++', 'Qt'], niceToHave: ['Python'] },
+    },
+  },
+  {
+    id: 'stepstone-en-remote',
+    note: 'English StepStone ad: German header facts (Feste Anstellung, Homeoffice möglich), remote within Germany, German not needed.',
+    text: `Kestrel Analytics GmbH
+Full Stack Engineer – Billing Team
+Germany (remote) · Feste Anstellung · Homeoffice möglich, Vollzeit · 3 days ago
+
+About Kestrel
+Kestrel builds a real-time analytics database used by more than 2,000 companies.
+
+What you will do
+Build the billing service in Go and the customer billing pages in React and TypeScript
+Own features end to end, from design to on-call
+
+What you bring
+4+ years building web applications with Go and React
+Experience with PostgreSQL
+Fluent English. German is not required: our working language is English.
+
+Location
+Fully remote, anywhere in Germany. We meet as a team twice a year.`,
+    expect: {
+      company: 'Kestrel',
+      workplace: 'remote',
+      contract: 'permanent',
+      location: ['Germany', 'Deutschland'],
+      salary: null,
+      german: { requirement: 'none' },
+      english: 'required',
+      stack: { required: ['Go|Golang', 'React', 'TypeScript', 'PostgreSQL|Postgres'] },
+    },
+  },
+
   // Held out: written after the v1 run, before the v2 prompt was tested, to
   // check that the v2 rules generalise instead of fitting the cases above.
   {

@@ -75,7 +75,7 @@ export default function Settings() {
       </div>
       <p className="small muted">
         The key stays in this browser's extension storage. It is not synced and is sent only to api.anthropic.com, from
-        the extension's background script. LinkedIn pages can't read it.
+        the extension's background script. Job sites can't read it.
       </p>
 
       <label className="checkbox">

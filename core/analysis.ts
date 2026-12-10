@@ -74,7 +74,7 @@ export function checkExtraction(x: Extraction, text: string): Omit<JobAnalysis, 
   return {
     title: x.title,
     company: x.company,
-    // LinkedIn's header names the account that posted: the agency, for agency posts.
+    // The header names the account that posted: the agency, for agency posts.
     agency: agencyVerdict(x.hiringParty, [parseJobHeader(text).company, x.company], found),
     postingLanguage,
     seniority: quoted(x.seniority.value, x.seniority.quote),
