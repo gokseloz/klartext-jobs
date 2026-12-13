@@ -123,7 +123,7 @@ function YourData() {
           ? `${counts.jobs} jobs in your history (${counts.applied} marked as applied), ${counts.analyses} analyses cached.`
           : 'Loading…'}{' '}
         All of it stays in this browser. The history powers the "seen before" notices and the{' '}
-        <button className="link" onClick={openReport}>
+        <button className="link" onClick={() => void openReport()}>
           market report
         </button>
         .

@@ -112,7 +112,7 @@ export default function App() {
       <div className="topbar">
         <h1>Klartext Jobs</h1>
         <div className="topbar-links">
-          <button className="link" onClick={openReport}>
+          <button className="link" onClick={() => void openReport()}>
             Report{Object.keys(history).length > 0 ? ` (${Object.keys(history).length})` : ''}
           </button>
           <button className="link" onClick={openSettings}>

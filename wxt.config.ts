@@ -15,6 +15,8 @@ export default defineConfig({
     name: 'Klartext Jobs',
     version,
     description: 'German job ads, decoded. Explains the LinkedIn or StepStone job you open, for internationals job hunting in Germany.',
+    // 116: runtime.getContexts, which finds an open report tab (lib/open-report.ts).
+    minimum_chrome_version: '116',
     permissions: ['sidePanel', 'storage'],
     // The background calls Anthropic's API with the user's own key.
     host_permissions: ['https://api.anthropic.com/*'],

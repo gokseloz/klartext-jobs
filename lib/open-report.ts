@@ -1,7 +1,17 @@
 import { browser } from '#imports';
 
 /**
- * Opens the market report in a new tab. Finding an open one would need the
- * "tabs" permission (to match tab URLs), not worth it for this.
+ * Shows the market report: switches to the tab that already has it open, or
+ * opens a new one. `runtime.getContexts` lists the extension's own open pages
+ * with their tab, so this needs no "tabs" permission.
  */
-export const openReport = () => void browser.tabs.create({ url: browser.runtime.getURL('/report.html') });
+export async function openReport() {
+  const url = browser.runtime.getURL('/report.html');
+  const [open] = await browser.runtime.getContexts({ contextTypes: ['TAB'], documentUrls: [url] });
+  if (open && open.tabId >= 0) {
+    await browser.tabs.update(open.tabId, { active: true });
+    await browser.windows.update(open.windowId, { focused: true });
+  } else {
+    await browser.tabs.create({ url });
+  }
+}
