@@ -1,5 +1,5 @@
 {
- "run": "2026-12-09T08-28-46-377Z",
+ "run": "2026-12-13T20-52-20-724Z",
  "history": {
   "linkedin:en-fluent-german": {
    "site": "linkedin",
@@ -262,7 +262,7 @@
     "value": "direct_employer",
     "source": "model",
     "name": null,
-    "quote": "Nordlicht Logistics GmbH",
+    "quote": "Nordlicht Logistics moves 40,000 parcels a day across southern Germany.",
     "verified": true
    },
    "postingLanguage": "en",
@@ -283,7 +283,7 @@
     "verified": true
    },
    "contract": {
-    "value": "permanent",
+    "value": "unspecified",
     "quote": "Full-time",
     "verified": true
    },
@@ -365,13 +365,13 @@
    "url": "?job=en-fluent-german",
    "meta": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "promptVersion": 4,
     "analyzedAt": 1796810400000,
     "usage": {
      "inputTokens": 352,
-     "outputTokens": 595,
-     "cacheReadTokens": 0,
-     "cacheWriteTokens": 4328
+     "outputTokens": 610,
+     "cacheReadTokens": 4572,
+     "cacheWriteTokens": 0
     }
    }
   },
@@ -388,18 +388,18 @@
    "postingLanguage": "en",
    "seniority": {
     "value": "mid",
-    "quote": "We are hiring a mid-level Full-Stack Developer for our scheduling product.",
+    "quote": "3+ years with TypeScript, React and Node.js",
     "verified": true
    },
    "workplace": {
     "value": "hybrid",
     "quote": "Office in Berlin-Kreuzberg, 2 days per week on site",
     "verified": true,
-    "detail": "2 office days per week on site in Berlin-Kreuzberg"
+    "detail": "Office in Berlin-Kreuzberg, 2 days per week on site"
    },
    "location": {
     "value": "Berlin, Germany",
-    "quote": "Klarfeld Health GmbH · Berlin, Germany · 2 days ago",
+    "quote": "Berlin, Germany",
     "verified": true
    },
    "contract": {
@@ -469,13 +469,13 @@
    "url": "?job=en-german-von-vorteil",
    "meta": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "promptVersion": 4,
     "analyzedAt": 1796036400000,
     "usage": {
      "inputTokens": 275,
-     "outputTokens": 553,
-     "cacheReadTokens": 0,
-     "cacheWriteTokens": 4328
+     "outputTokens": 527,
+     "cacheReadTokens": 4572,
+     "cacheWriteTokens": 0
     }
    }
   },
@@ -483,17 +483,17 @@
    "title": "Backend Engineer (Go)",
    "company": "Sparrow Payments",
    "agency": {
-    "value": "direct_employer",
+    "value": "unspecified",
     "source": "model",
     "name": null,
     "quote": null,
-    "verified": false
+    "verified": true
    },
    "postingLanguage": "en",
    "seniority": {
-    "value": "unspecified",
-    "quote": null,
-    "verified": false
+    "value": "mid",
+    "quote": "Have 4+ years of backend experience, at least 2 of them with Go",
+    "verified": true
    },
    "workplace": {
     "value": "remote",
@@ -525,12 +525,6 @@
     {
      "value": "Go",
      "quote": "at least 2 of them with Go",
-     "verified": true,
-     "requirement": "required"
-    },
-    {
-     "value": "Backend development",
-     "quote": "Have 4+ years of backend experience",
      "verified": true,
      "requirement": "required"
     },
@@ -580,12 +574,12 @@
    "url": "?job=salary-k-range",
    "meta": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "promptVersion": 4,
     "analyzedAt": 1796724000000,
     "usage": {
      "inputTokens": 213,
-     "outputTokens": 517,
-     "cacheReadTokens": 4328,
+     "outputTokens": 503,
+     "cacheReadTokens": 4572,
      "cacheWriteTokens": 0
     }
    }
@@ -594,33 +588,33 @@
    "title": "Senior Data Engineer",
    "company": "Tidewater Analytics",
    "agency": {
-    "value": "unspecified",
+    "value": "direct_employer",
     "source": "model",
     "name": null,
     "quote": null,
-    "verified": false
+    "verified": true
    },
    "postingLanguage": "en",
    "seniority": {
     "value": "senior",
-    "quote": "Senior Data Engineer",
+    "quote": "5+ years as a data engineer",
     "verified": true
    },
    "workplace": {
     "value": "hybrid",
     "quote": "Hybrid work: 2 days a week in our Hamburg office",
     "verified": true,
-    "detail": "2 office days per week in Hamburg office"
+    "detail": "2 days a week in the Hamburg office"
    },
    "location": {
     "value": "Hamburg, Germany",
-    "quote": "Hamburg, Germany",
+    "quote": "Tidewater Analytics · Hamburg, Germany · 1 week ago",
     "verified": true
    },
    "contract": {
-    "value": "unspecified",
-    "quote": null,
-    "verified": false
+    "value": "permanent",
+    "quote": "Full-time",
+    "verified": true
    },
    "salary": {
     "value": {
@@ -663,7 +657,7 @@
     "level": null,
     "evidence": [
      {
-      "quote": "no German is required",
+      "quote": "Our company language is English and no German is required.",
       "verified": true
      }
     ],
@@ -690,12 +684,12 @@
    "url": "?job=en-no-german-visa",
    "meta": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "promptVersion": 4,
     "analyzedAt": 1796295600000,
     "usage": {
      "inputTokens": 302,
-     "outputTokens": 520,
-     "cacheReadTokens": 4328,
+     "outputTokens": 550,
+     "cacheReadTokens": 4572,
      "cacheWriteTokens": 0
     }
    }
@@ -718,19 +712,19 @@
    },
    "workplace": {
     "value": "remote",
-    "quote": "This is a remote role, but you must live in Germany (remote within Germany only, for tax and payroll reasons).",
+    "quote": "remote within Germany only, for tax and payroll reasons",
     "verified": true,
-    "detail": "remote within Germany only"
+    "detail": "Remote within Germany only"
    },
    "location": {
     "value": "Germany",
-    "quote": "Germany",
+    "quote": "you must live in Germany",
     "verified": true
    },
    "contract": {
     "value": "unspecified",
-    "quote": "Full-time",
-    "verified": true
+    "quote": null,
+    "verified": false
    },
    "salary": {
     "value": {
@@ -775,7 +769,7 @@
    },
    "visaSponsorship": {
     "value": "not_offered",
-    "quote": "Please note: we are not able to sponsor visas.",
+    "quote": "we are not able to sponsor visas",
     "verified": true
    },
    "relocation": {
@@ -789,12 +783,12 @@
    "url": "?job=remote-germany-only",
    "meta": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "promptVersion": 4,
     "analyzedAt": 1796637600000,
     "usage": {
      "inputTokens": 189,
-     "outputTokens": 472,
-     "cacheReadTokens": 4328,
+     "outputTokens": 451,
+     "cacheReadTokens": 4572,
      "cacheWriteTokens": 0
     }
    }
@@ -893,12 +887,12 @@
    "url": "?job=agency-our-client-en",
    "meta": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "promptVersion": 4,
     "analyzedAt": 1796464800000,
     "usage": {
      "inputTokens": 265,
      "outputTokens": 471,
-     "cacheReadTokens": 4328,
+     "cacheReadTokens": 4572,
      "cacheWriteTokens": 0
     }
    }
@@ -915,9 +909,9 @@
    },
    "postingLanguage": "de",
    "seniority": {
-    "value": "unspecified",
-    "quote": null,
-    "verified": false
+    "value": "mid",
+    "quote": "Mindestens 3 Jahre Erfahrung mit React und TypeScript",
+    "verified": true
    },
    "workplace": {
     "value": "hybrid",
@@ -968,8 +962,13 @@
    "german": {
     "requirement": "implicit",
     "level": null,
-    "evidence": [],
-    "rule": "The posting is written in German."
+    "evidence": [
+     {
+      "quote": "Wir sind eine Digitalagentur mit 45 Mitarbeitenden in der Nürnberger Südstadt",
+      "verified": true
+     }
+    ],
+    "rule": null
    },
    "english": {
     "value": "none",
@@ -1023,13 +1022,13 @@
    "url": "?job=de-implicit",
    "meta": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "promptVersion": 4,
     "analyzedAt": 1796378400000,
     "usage": {
      "inputTokens": 466,
-     "outputTokens": 585,
-     "cacheReadTokens": 0,
-     "cacheWriteTokens": 4328
+     "outputTokens": 653,
+     "cacheReadTokens": 4572,
+     "cacheWriteTokens": 0
     }
    }
   },
@@ -1040,7 +1039,7 @@
     "value": "direct_employer",
     "source": "model",
     "name": null,
-    "quote": "Fernblick Systems GmbH",
+    "quote": "Fernblick Systems GmbH · Nürnberg, Bayern, Deutschland",
     "verified": true
    },
    "postingLanguage": "de",
@@ -1053,7 +1052,7 @@
     "value": "remote",
     "quote": "Du arbeitest remote oder in unseren Büros in Nürnberg oder Berlin – ganz wie du möchtest.",
     "verified": true,
-    "detail": "Remote possible, or in offices in Nuremberg or Berlin, as the candidate prefers"
+    "detail": "Remote work possible, or office in Nuremberg or Berlin as preferred"
    },
    "location": {
     "value": "Nuremberg, Bavaria, Germany",
@@ -1144,12 +1143,12 @@
    "url": "?job=chip-onsite-desc-remote",
    "meta": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "promptVersion": 4,
     "analyzedAt": 1796292000000,
     "usage": {
      "inputTokens": 327,
-     "outputTokens": 608,
-     "cacheReadTokens": 4328,
+     "outputTokens": 620,
+     "cacheReadTokens": 4572,
      "cacheWriteTokens": 0
     }
    }
@@ -1158,26 +1157,26 @@
    "title": "Staff Engineer, Search",
    "company": "Vellum Books",
    "agency": {
-    "value": "unspecified",
+    "value": "direct_employer",
     "source": "model",
     "name": null,
-    "quote": null,
-    "verified": false
+    "quote": "Vellum Books runs an online bookstore with 4 million titles.",
+    "verified": true
    },
    "postingLanguage": "en",
    "seniority": {
-    "value": "senior",
-    "quote": "You have 7+ years of backend experience",
+    "value": "lead",
+    "quote": "Staff Engineer, Search",
     "verified": true
    },
    "workplace": {
     "value": "hybrid",
-    "quote": null,
-    "verified": false,
+    "quote": "Hybrid",
+    "verified": true,
     "detail": null
    },
    "location": {
-    "value": "Munich, Germany",
+    "value": "Munich, Bavaria, Germany",
     "quote": "Munich, Bavaria, Germany",
     "verified": true
    },
@@ -1243,12 +1242,12 @@
    "url": "?job=header-salary-chip",
    "meta": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "promptVersion": 4,
     "analyzedAt": 1796119200000,
     "usage": {
      "inputTokens": 223,
-     "outputTokens": 411,
-     "cacheReadTokens": 4328,
+     "outputTokens": 444,
+     "cacheReadTokens": 4572,
      "cacheWriteTokens": 0
     }
    }
@@ -1281,9 +1280,9 @@
     "verified": true
    },
    "contract": {
-    "value": "permanent",
-    "quote": "Full-time",
-    "verified": true
+    "value": "unspecified",
+    "quote": null,
+    "verified": false
    },
    "salary": {
     "value": {
@@ -1353,12 +1352,12 @@
    "url": "?job=injection",
    "meta": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "promptVersion": 4,
     "analyzedAt": 1796032800000,
     "usage": {
      "inputTokens": 326,
-     "outputTokens": 536,
-     "cacheReadTokens": 4328,
+     "outputTokens": 532,
+     "cacheReadTokens": 4572,
      "cacheWriteTokens": 0
     }
    }
@@ -1371,19 +1370,19 @@
     "source": "model",
     "name": null,
     "quote": null,
-    "verified": false
+    "verified": true
    },
    "postingLanguage": "en",
    "seniority": {
     "value": "senior",
-    "quote": "Senior Consultant Salesforce",
+    "quote": "5+ years of Salesforce consulting",
     "verified": true
    },
    "workplace": {
     "value": "hybrid",
     "quote": "Hybrid work with regular client visits",
     "verified": true,
-    "detail": "Hybrid work with regular client visits; workshops on site with client teams"
+    "detail": "Hybrid work with regular client visits"
    },
    "location": {
     "value": "Frankfurt am Main, Hesse, Germany",
@@ -1413,6 +1412,12 @@
      "requirement": "required"
     },
     {
+     "value": "Salesforce Administrator certification",
+     "quote": "Salesforce Administrator certification",
+     "verified": true,
+     "requirement": "required"
+    },
+    {
      "value": "Sales Cloud",
      "quote": "Configure Sales Cloud and Service Cloud",
      "verified": true,
@@ -1421,12 +1426,6 @@
     {
      "value": "Service Cloud",
      "quote": "Configure Sales Cloud and Service Cloud",
-     "verified": true,
-     "requirement": "required"
-    },
-    {
-     "value": "Salesforce Administrator certification",
-     "quote": "Salesforce Administrator certification",
      "verified": true,
      "requirement": "required"
     }
@@ -1467,12 +1466,12 @@
    "url": "?job=en-implicit-clients",
    "meta": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "promptVersion": 4,
     "analyzedAt": 1795860000000,
     "usage": {
      "inputTokens": 272,
-     "outputTokens": 559,
-     "cacheReadTokens": 4328,
+     "outputTokens": 550,
+     "cacheReadTokens": 4572,
      "cacheWriteTokens": 0
     }
    }
@@ -1485,12 +1484,12 @@
     "source": "model",
     "name": null,
     "quote": null,
-    "verified": false
+    "verified": true
    },
    "postingLanguage": "en",
    "seniority": {
     "value": "principal",
-    "quote": "As Principal Software Architect you set the technical direction for six product teams.",
+    "quote": "Principal Software Architect",
     "verified": true
    },
    "workplace": {
@@ -1500,14 +1499,14 @@
     "detail": "one week per month in Stuttgart"
    },
    "location": {
-    "value": "Stuttgart, Germany",
+    "value": "Stuttgart, Baden-Württemberg, Germany",
     "quote": "Stuttgart, Baden-Württemberg, Germany",
     "verified": true
    },
    "contract": {
-    "value": "unspecified",
-    "quote": null,
-    "verified": false
+    "value": "permanent",
+    "quote": "Full-time",
+    "verified": true
    },
    "salary": {
     "value": {
@@ -1521,12 +1520,6 @@
    },
    "stack": [
     {
-     "value": "AWS",
-     "quote": "Deep knowledge of distributed systems and event-driven architecture on AWS",
-     "verified": true,
-     "requirement": "required"
-    },
-    {
      "value": "Distributed systems",
      "quote": "Deep knowledge of distributed systems and event-driven architecture on AWS",
      "verified": true,
@@ -1534,6 +1527,12 @@
     },
     {
      "value": "Event-driven architecture",
+     "quote": "Deep knowledge of distributed systems and event-driven architecture on AWS",
+     "verified": true,
+     "requirement": "required"
+    },
+    {
+     "value": "AWS",
      "quote": "Deep knowledge of distributed systems and event-driven architecture on AWS",
      "verified": true,
      "requirement": "required"
@@ -1571,12 +1570,12 @@
    "url": "?job=principal-title",
    "meta": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "promptVersion": 4,
     "analyzedAt": 1795687200000,
     "usage": {
      "inputTokens": 234,
-     "outputTokens": 530,
-     "cacheReadTokens": 4328,
+     "outputTokens": 531,
+     "cacheReadTokens": 4572,
      "cacheWriteTokens": 0
     }
    }
@@ -1588,13 +1587,13 @@
     "value": "direct_employer",
     "source": "model",
     "name": null,
-    "quote": "Our fitness app has 2 million users.",
+    "quote": null,
     "verified": true
    },
    "postingLanguage": "en",
    "seniority": {
     "value": "lead",
-    "quote": "We are looking for a Tech Lead for our iOS team of five.",
+    "quote": "Tech Lead Mobile (iOS)",
     "verified": true
    },
    "workplace": {
@@ -1624,6 +1623,12 @@
     "verified": false
    },
    "stack": [
+    {
+     "value": "iOS development",
+     "quote": "6+ years of iOS development with Swift and SwiftUI",
+     "verified": true,
+     "requirement": "required"
+    },
     {
      "value": "Swift",
      "quote": "6+ years of iOS development with Swift and SwiftUI",
@@ -1675,12 +1680,12 @@
    "url": "?job=tech-lead",
    "meta": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "promptVersion": 4,
     "analyzedAt": 1795514400000,
     "usage": {
      "inputTokens": 221,
-     "outputTokens": 522,
-     "cacheReadTokens": 4328,
+     "outputTokens": 547,
+     "cacheReadTokens": 4572,
      "cacheWriteTokens": 0
     }
    }
@@ -1697,9 +1702,9 @@
    },
    "postingLanguage": "de",
    "seniority": {
-    "value": "unspecified",
-    "quote": null,
-    "verified": false
+    "value": "mid",
+    "quote": "Mehrjährige Erfahrung mit Java, Spring und Angular",
+    "verified": true
    },
    "workplace": {
     "value": "hybrid",
@@ -1708,7 +1713,7 @@
     "detail": "60% home office"
    },
    "location": {
-    "value": "Munich, Bavaria, Germany",
+    "value": "Munich, Germany",
     "quote": "München, Bayern, Deutschland",
     "verified": true
    },
@@ -1742,7 +1747,7 @@
     },
     {
      "value": "Angular",
-     "quote": "Entwicklung von Oberflächen mit Angular",
+     "quote": "Mehrjährige Erfahrung mit Java, Spring und Angular",
      "verified": true,
      "requirement": "required"
     }
@@ -1805,12 +1810,12 @@
    "url": "?job=agency-fixed-term",
    "meta": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "promptVersion": 4,
     "analyzedAt": 1795255200000,
     "usage": {
      "inputTokens": 350,
-     "outputTokens": 546,
-     "cacheReadTokens": 4328,
+     "outputTokens": 571,
+     "cacheReadTokens": 4572,
      "cacheWriteTokens": 0
     }
    }
@@ -1822,20 +1827,20 @@
     "value": "direct_employer",
     "source": "model",
     "name": null,
-    "quote": "Kessler Robotics builds gripper systems for factory automation.",
+    "quote": null,
     "verified": true
    },
    "postingLanguage": "en",
    "seniority": {
-    "value": "unspecified",
-    "quote": null,
-    "verified": false
+    "value": "mid",
+    "quote": "3+ years of embedded C and C++",
+    "verified": true
    },
    "workplace": {
     "value": "onsite",
     "quote": "On-site  Full-time",
     "verified": true,
-    "detail": "Work is in the Augsburg lab"
+    "detail": null
    },
    "location": {
     "value": "Augsburg, Bavaria, Germany",
@@ -1871,7 +1876,13 @@
      "requirement": "required"
     },
     {
-     "value": "RTOS (FreeRTOS or Zephyr)",
+     "value": "FreeRTOS",
+     "quote": "Experience with RTOS (FreeRTOS or Zephyr)",
+     "verified": true,
+     "requirement": "required"
+    },
+    {
+     "value": "Zephyr",
      "quote": "Experience with RTOS (FreeRTOS or Zephyr)",
      "verified": true,
      "requirement": "required"
@@ -1909,12 +1920,12 @@
    "url": "?job=german-b2-cefr",
    "meta": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "promptVersion": 4,
     "analyzedAt": 1794996000000,
     "usage": {
      "inputTokens": 237,
-     "outputTokens": 500,
-     "cacheReadTokens": 4328,
+     "outputTokens": 514,
+     "cacheReadTokens": 4572,
      "cacheWriteTokens": 0
     }
    }
@@ -1926,14 +1937,14 @@
     "value": "direct_employer",
     "source": "model",
     "name": null,
-    "quote": "Ostwind Data GmbH · Leipzig, Sachsen, Deutschland",
+    "quote": "Ostwind Data GmbH",
     "verified": true
    },
    "postingLanguage": "de",
    "seniority": {
-    "value": "unspecified",
-    "quote": null,
-    "verified": false
+    "value": "mid",
+    "quote": "Mehrjährige Erfahrung mit Terraform, Ansible und Kubernetes",
+    "verified": true
    },
    "workplace": {
     "value": "hybrid",
@@ -1942,7 +1953,7 @@
     "detail": "2 office days per week in Leipzig"
    },
    "location": {
-    "value": "Leipzig, Germany",
+    "value": "Leipzig, Sachsen, Deutschland",
     "quote": "Leipzig, Sachsen, Deutschland",
     "verified": true
    },
@@ -2029,12 +2040,12 @@
    "url": "?job=held-out-de-english-workplace",
    "meta": {
     "model": "claude-haiku-5-5",
-    "promptVersion": 3,
+    "promptVersion": 4,
     "analyzedAt": 1794564000000,
     "usage": {
      "inputTokens": 344,
-     "outputTokens": 580,
-     "cacheReadTokens": 4328,
+     "outputTokens": 600,
+     "cacheReadTokens": 4572,
      "cacheWriteTokens": 0
     }
    }

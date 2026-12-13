@@ -117,7 +117,7 @@ Wir bieten:
     expect: {
       hiringParty: 'direct_employer',
       company: 'Webwerk',
-      seniority: ['mid', 'unspecified'],
+      seniority: 'mid',
       workplace: 'hybrid',
       location: ['Nürnberg', 'Nuremberg'],
       contract: 'permanent',
@@ -216,6 +216,7 @@ Us
 - Permanent contract, 28 days of vacation`,
     expect: {
       company: 'Sparrow',
+      seniority: 'mid',
       workplace: 'remote',
       contract: 'permanent',
       salary: { min: 65000, max: 85000, currency: 'EUR', period: 'year' },
@@ -246,6 +247,7 @@ What you get
 - Free lunch`,
     expect: {
       company: 'Lumen',
+      seniority: 'mid',
       workplace: 'onsite',
       location: ['Cologne', 'Köln'],
       salary: { min: null, max: 85000, currency: 'EUR', period: 'year' },
@@ -278,6 +280,7 @@ Unser Angebot
     expect: {
       hiringParty: 'direct_employer',
       company: 'Hafenblick',
+      seniority: 'intern',
       location: ['Bremen'],
       contract: 'working_student',
       salary: { min: 14, max: 16, currency: 'EUR', period: 'hour' },
@@ -491,6 +494,7 @@ We offer
 - Permanent contract`,
     expect: {
       company: 'Kessler',
+      seniority: 'mid',
       workplace: 'onsite',
       location: ['Augsburg'],
       contract: 'permanent',
@@ -766,6 +770,7 @@ Location
 Fully remote, anywhere in Germany. We meet as a team twice a year.`,
     expect: {
       company: 'Kestrel',
+      seniority: 'mid',
       workplace: 'remote',
       contract: 'permanent',
       location: ['Germany', 'Deutschland'],
@@ -810,6 +815,67 @@ Interested? Send your CV to our consultant.`,
       salary: null,
       german: { requirement: 'none' },
       stack: { required: ['React', 'TypeScript'], niceToHave: ['Next.js'] },
+    },
+  },
+  {
+    id: 'years-senior-de',
+    note: 'No level word in the title; the posting asks for 5 years, which makes it senior.',
+    text: `Softwareentwickler Java (m/w/d)
+Talgrund Versicherung AG · Würzburg, Bayern, Deutschland · vor 4 Tagen · 31 Bewerbungen
+Hybrid  Vollzeit
+Bewerben
+Info
+Wir modernisieren die Bestandssysteme unserer Lebensversicherung und bauen neue Services für unser Kundenportal.
+
+Deine Aufgaben
+- Entwicklung von Backend-Services mit Java und Quarkus
+- Ablösung alter Batch-Prozesse durch eventbasierte Schnittstellen
+- Code Reviews und Pairing im Team
+
+Dein Profil
+- Mindestens 5 Jahre Berufserfahrung in der Softwareentwicklung, davon 2 Jahre mit Java
+- Erfahrung mit relationalen Datenbanken, idealerweise Oracle
+- Sehr gute Deutschkenntnisse
+
+Wir bieten
+- 2 Tage pro Woche im Büro in Würzburg
+- Unbefristete Festanstellung, 30 Tage Urlaub`,
+    expect: {
+      company: 'Talgrund',
+      seniority: 'senior',
+      workplace: 'hybrid',
+      location: ['Würzburg'],
+      contract: 'permanent',
+      german: { requirement: 'required', level: 'C1' },
+      stack: { required: ['Java', 'Quarkus'], niceToHave: ['Oracle'] },
+    },
+  },
+  {
+    id: 'graduate-junior-en',
+    note: 'No level word in the title; the posting is for graduates, which makes it junior.',
+    text: `Software Developer – Graduate Programme
+Ampelhof Digital GmbH · Dresden, Saxony, Germany · 1 week ago
+On-site  Full-time
+Easy Apply
+About the job
+Start your career in our 18-month programme: you rotate through three product teams and get a mentor from day one.
+
+What you bring
+- A recent degree in computer science or a related field; no professional experience needed
+- First projects with Python or JavaScript, from university or your own time
+- Good English; German is not required
+
+What we offer
+- Permanent contract from the start
+- Office in Dresden-Neustadt, 28 days of vacation`,
+    expect: {
+      company: 'Ampelhof',
+      seniority: 'junior',
+      workplace: 'onsite',
+      location: ['Dresden'],
+      contract: 'permanent',
+      german: { requirement: 'none', level: null },
+      english: 'required',
     },
   },
   {

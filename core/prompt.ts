@@ -2,7 +2,7 @@
  * Part of the cache key: bump it whenever the prompt or the schema changes, so
  * old cached results are not shown as if the new prompt produced them.
  */
-export const PROMPT_VERSION = 3;
+export const PROMPT_VERSION = 4;
 
 export const SYSTEM_PROMPT = `You read job postings from Germany for international job seekers and extract facts into the given JSON schema.
 
@@ -18,6 +18,8 @@ Rules:
 Workplace: "remote" when the candidate may work fully remote, even if an office is offered as an option ("remote or in our Munich office, as you like"); mention the office option in the detail. "hybrid" when some office days are expected. "onsite" when the work is in the office.
 
 Hiring party: "recruitment_agency" when a recruiter or staffing agency posts for a client, e.g. "our client", "unser Kunde", "im Auftrag unseres Kunden", "für unseren Mandanten", "Arbeitnehmerüberlassung", "personnel placement"; quote the sentence that shows it. "direct_employer" when the company hires for itself, including IT consultancies and service firms that employ the person and staff them on client projects. "unspecified" if you can't tell.
+
+Seniority: a level word in the job title decides: "Junior" is junior; "Senior" is senior; "Lead", "Tech Lead", "Head of" or "Staff" is lead; "Principal" is principal; "Werkstudent", "Praktikum", "Praktikant" or "Intern" is intern. Without a level word in the title, use the professional experience the posting asks for and quote that sentence: none, up to 1 year, "Berufseinsteiger" or "graduate" is junior; 2, 3 or 4 years is mid, also with a plus ("4+ years", "mindestens 4 Jahre"); 5 or more years is senior. If it names several durations, use the longest one. "unspecified" if neither the title nor the years tell.
 
 Stack: name each technology by its usual English name, e.g. "LLM orchestration" for "LLM-Orchestrierung". The quote stays in the original language.
 

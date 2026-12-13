@@ -103,12 +103,12 @@ The full [privacy policy](https://gokseloz.github.io/klartext-jobs/privacy.html)
 
 ## Eval
 
-The extraction is measured on [28 synthetic postings](eval/cases.ts), each testing one thing (an English ad that needs fluent German, salary formats, a header chip that contradicts the description, an agency post, a prompt injection …), and on real postings kept out of the repo. The grader is code, not an LLM. Latest full run ([report](eval/REPORT.md), prompt v3, 3 reps, before the two StepStone cases were added):
+The extraction is measured on [30 synthetic postings](eval/cases.ts), each testing one thing (an English ad that needs fluent German, salary formats, a header chip that contradicts the description, an agency post, a prompt injection …), and on real postings kept out of the repo. The grader is code, not an LLM. Latest full run ([report](eval/REPORT.md), prompt v4, 3 reps):
 
 | Set | Fields correct | Stack | Quotes verified | Cost per analysis | Median time |
 | --- | --- | --- | --- | --- | --- |
-| Synthetic (26) | 99% | 100% | 100% | $0.00034 | 2.2 s |
-| Real postings (1) | 100% | – | 100% | $0.00069 | 3.5 s |
+| Synthetic (30) | 100% | 100% | 100% | $0.00033 | 2.6 s |
+| Real postings (1) | 100% | – | 100% | $0.00076 | 4.2 s |
 
 The eval chose the settings (thinking off, low effort: as accurate as medium effort at half the cost and time), found a bug in the German rule with held-out cases, and drove each prompt change. [How it works and what it doesn't show](eval/README.md): the synthetic set is saturated, the expected values were written by Claude and checked against the text, and the real set is still small.
 
@@ -138,7 +138,7 @@ Load `.output/chrome-mv3-dev` in `chrome://extensions` (Developer mode → Load 
 - `npm run build:test`: production build with a fourth version part that changes every minute. Chrome keeps running the cached service worker of an unpacked extension that is loaded again with the same version.
 - `ANTHROPIC_API_KEY=… npx tsx scripts/analyze.ts posting.txt`: run the analysis on a text file from the command line.
 - `ANTHROPIC_API_KEY=… npx tsx scripts/profile.ts cv.txt`: draft a profile from a CV text file or PDF; prints the roles behind the computed years. `npx tsx scripts/profile.ts cv.pdf --text` prints the text the extension reads from a PDF, without an API call.
-- `npm run eval`: field-by-field accuracy on 28 synthetic postings, see [eval/README.md](eval/README.md) and the latest [report](eval/REPORT.md).
+- `npm run eval`: field-by-field accuracy on 30 synthetic postings, see [eval/README.md](eval/README.md) and the latest [report](eval/REPORT.md).
 - `npm run demo`: the demo page with hot reload; `npm run demo:build` builds it to `demo/dist`. `npm run demo:data -- eval/runs/<run>` refreshes its data from an eval run.
 
 ## License

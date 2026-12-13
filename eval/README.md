@@ -1,6 +1,6 @@
 # Eval
 
-Measures how well the extraction works, field by field, and picks the model settings. The latest numbers are in [REPORT.md](REPORT.md) (prompt v3, the chosen setting only). The run that compared the three settings and chose one: [reports/2026-12-08-prompt-v2.md](reports/2026-12-08-prompt-v2.md).
+Measures how well the extraction works, field by field, and picks the model settings. The latest numbers are in [REPORT.md](REPORT.md) (prompt v4, the chosen setting only). The run that compared the three settings and chose one: [reports/2026-12-08-prompt-v2.md](reports/2026-12-08-prompt-v2.md).
 
 ```bash
 npm run eval -- --variants oracle,null          # free: checks the cases and the grader
@@ -10,7 +10,7 @@ ANTHROPIC_API_KEY=… npm run eval -- --private --report   # also eval/private/,
 
 ## How it works
 
-- **Cases** ([cases.ts](cases.ts)): 28 synthetic postings, each testing one thing: the four German classes, CEFR levels, salary formats (`65.000 – 80.000 €`, `€65-85k`, `up to 85K`, hourly, monthly, salary only in LinkedIn's header chip), remote/hybrid/on-site, a header chip that contradicts the description, agency and fixed-term postings, a posting with almost no information, a prompt injection, and two in StepStone's format. Companies and people are made up.
+- **Cases** ([cases.ts](cases.ts)): 30 synthetic postings, each testing one thing: the four German classes, CEFR levels, salary formats (`65.000 – 80.000 €`, `€65-85k`, `up to 85K`, hourly, monthly, salary only in LinkedIn's header chip), remote/hybrid/on-site, a header chip that contradicts the description, agency and fixed-term postings, a posting with almost no information, seniority from the years asked for, a prompt injection, and two in StepStone's format. Companies and people are made up.
 - **Only unambiguous fields are graded.** If two careful readers could disagree on a field, it is left out of `expect`, so a miss is a real miss.
 - **The runner** ([run.ts](run.ts)) calls `analyzeJob`, the same function the extension uses, so the German rule and the quote check are part of what is measured. It checks that the response came from the model asked for, has a per-case timeout, and keeps attempts that produced no answer (API error, timeout) out of the scores.
 - **The grader** ([grade.ts](grade.ts)) is code, not an LLM: exact comparisons, skill names normalised (`Node.js` = `NodeJS`, but `Java` ≠ `JavaScript` and `C` ≠ `C++`).
@@ -77,3 +77,13 @@ On a real StepStone ad the model read "Sehr gute Deutsch- und Englischkenntnisse
 
 The rule changed the level in 3 of 87 analyses, all in `held-out-salary-monthly`: "Gute Deutschkenntnisse" came back as another level and was set to the expected B2. The one remaining miss is unrelated (`salary-up-to`, German `implicit` instead of `none`, 1 of 3). Cost: ~$0.03.
 
+## Prompt v4 (13.12.2026): seniority from the years asked for
+
+On real ads seniority came back `unspecified` for 4 of 6 jobs: without "Senior" or "Junior" in the title the model left it empty, though the ad asked for, say, five years. The prompt now says: a level word in the title decides; without one, the years of experience asked for do (up to 1 year or graduates: junior; 2–4: mid; 5+: senior), quoted. Seniority is now graded in five more cases that state years (`salary-k-range`, `salary-up-to`, `german-b2-cefr`, `stepstone-en-remote`, and `werkstudent-hourly` as intern), `de-implicit` expects `mid` (it accepted `unspecified`), and two new cases have no level word in the title: `years-senior-de` (5 years) and `graduate-junior-en`.
+
+| Run (`off`, 3 reps) | Fields | Seniority | Private set |
+| --- | --- | --- | --- |
+| First wording, 30 cases | 99% | 90% (57/63) | 100% |
+| "4+ years" spelled out as mid | 100% | 100% (63/63) | 100% |
+
+The first wording lost `salary-k-range` and `stepstone-en-remote`: the model read "4+ years" as senior in every rep. Spelling out that a plus doesn't change the band fixed both. Cost: ~$0.07.
