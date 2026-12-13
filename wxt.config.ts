@@ -14,7 +14,7 @@ export default defineConfig({
   manifest: {
     name: 'Klartext Jobs',
     version,
-    description: 'German job ads, decoded. Explains the LinkedIn or StepStone job you open, for internationals job hunting in Germany.',
+    description: 'German job ads, decoded. Explains the LinkedIn, StepStone or XING job you open, for internationals job hunting in Germany.',
     // 116: runtime.getContexts, which finds an open report tab (lib/open-report.ts).
     minimum_chrome_version: '116',
     permissions: ['sidePanel', 'storage'],

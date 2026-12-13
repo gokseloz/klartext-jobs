@@ -112,7 +112,7 @@ export type Notice = {
 
 const MAX_LISTED = 5;
 
-const SITE_NAMES: Record<SeenJob['site'], string> = { linkedin: 'LinkedIn', stepstone: 'StepStone' };
+const SITE_NAMES: Record<SeenJob['site'], string> = { linkedin: 'LinkedIn', stepstone: 'StepStone', xing: 'XING' };
 
 /**
  * What the user should know about this job from their own history. `record` is

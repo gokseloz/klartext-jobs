@@ -122,7 +122,7 @@ export default function App() {
       </div>
 
       {!job ? (
-        <p className="muted">Open a job on LinkedIn or StepStone to see it here.</p>
+        <p className="muted">Open a job on LinkedIn, StepStone or XING to see it here.</p>
       ) : (
         <>
           <HistoryNotices job={job} history={history} />

@@ -2,7 +2,7 @@ import type { Profile } from './profile';
 
 /** A job posting as the user saw it on a job site. */
 export type SeenJob = {
-  site: 'linkedin' | 'stepstone';
+  site: 'linkedin' | 'stepstone' | 'xing';
   /** The site's own ID for the posting, e.g. LinkedIn's `4498891475`. */
   jobId: string;
   url: string;

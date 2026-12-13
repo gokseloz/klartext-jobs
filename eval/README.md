@@ -10,7 +10,7 @@ ANTHROPIC_API_KEY=… npm run eval -- --private --report   # also eval/private/,
 
 ## How it works
 
-- **Cases** ([cases.ts](cases.ts)): 30 synthetic postings, each testing one thing: the four German classes, CEFR levels, salary formats (`65.000 – 80.000 €`, `€65-85k`, `up to 85K`, hourly, monthly, salary only in LinkedIn's header chip), remote/hybrid/on-site, a header chip that contradicts the description, agency and fixed-term postings, a posting with almost no information, seniority from the years asked for, a prompt injection, and two in StepStone's format. Companies and people are made up.
+- **Cases** ([cases.ts](cases.ts)): 31 synthetic postings, each testing one thing: the four German classes, CEFR levels, salary formats (`65.000 – 80.000 €`, `€65-85k`, `up to 85K`, hourly, monthly, salary only in LinkedIn's header chip), remote/hybrid/on-site, a header chip that contradicts the description, agency and fixed-term postings, a posting with almost no information, seniority from the years asked for, a prompt injection, two in StepStone's format and one in XING's. Companies and people are made up.
 - **Only unambiguous fields are graded.** If two careful readers could disagree on a field, it is left out of `expect`, so a miss is a real miss.
 - **The runner** ([run.ts](run.ts)) calls `analyzeJob`, the same function the extension uses, so the German rule and the quote check are part of what is measured. It checks that the response came from the model asked for, has a per-case timeout, and keeps attempts that produced no answer (API error, timeout) out of the scores.
 - **The grader** ([grade.ts](grade.ts)) is code, not an LLM: exact comparisons, skill names normalised (`Node.js` = `NodeJS`, but `Java` ≠ `JavaScript` and `C` ≠ `C++`).
@@ -87,3 +87,7 @@ On real ads seniority came back `unspecified` for 4 of 6 jobs: without "Senior" 
 | "4+ years" spelled out as mid | 100% | 100% (63/63) | 100% |
 
 The first wording lost `salary-k-range` and `stepstone-en-remote`: the model read "4+ years" as senior in every rep. Spelling out that a plus doesn't change the band fixed both. Cost: ~$0.07.
+
+## XING (13.12.2026)
+
+The XING content script writes the page in the same shape: company, title, then the header facts XING shows ("Nürnberg · Full-time · €70,000 – €100,000 · On-site · 5 days ago"), then the posting. XING's interface is English or German; both are read ("Employment type" / "Art der Beschäftigung", "employer salary" / "Unternehmensangabe"). XING's own salary estimate is left out. One case in this shape, prompt unchanged (v4): `xing-header-salary`, where the salary is only in the header. `off`, 3 reps, with the two StepStone cases: 100%, ~$0.004.

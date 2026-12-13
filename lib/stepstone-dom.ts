@@ -1,3 +1,4 @@
+import { jobPostingJsonLd } from '@/core/site-text';
 import type { StepStonePage } from '@/core/stepstone';
 
 // The posting's own text is ~1K characters at least; less means it is still rendering.
@@ -30,13 +31,6 @@ export function readStepStonePage(doc: Document): StepStonePage | null {
 }
 
 function jobPostingDate(doc: Document): string | null {
-  for (const script of doc.querySelectorAll('script[type="application/ld+json"]')) {
-    try {
-      const data = JSON.parse(script.textContent ?? '');
-      if (data?.['@type'] === 'JobPosting' && typeof data.datePosted === 'string') return data.datePosted;
-    } catch {
-      // Not ours to fix: skip it.
-    }
-  }
-  return null;
+  const datePosted = jobPostingJsonLd(doc.querySelectorAll('script[type="application/ld+json"]'))?.datePosted;
+  return typeof datePosted === 'string' ? datePosted : null;
 }

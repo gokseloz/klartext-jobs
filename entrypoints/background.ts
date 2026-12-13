@@ -39,7 +39,7 @@ export default defineBackground(() => {
 
   browser.runtime.onMessage.addListener((message: Message, sender, sendResponse) => {
     switch (message?.type) {
-      // The LinkedIn and StepStone content scripts report each job the user opens.
+      // The LinkedIn, StepStone and XING content scripts report each job the user opens.
       case 'job:seen': {
         const tabId = sender.tab?.id;
         if (tabId === undefined) return;

@@ -31,7 +31,7 @@
     <h2>What is sent, and where</h2>
     <ul>
       <li>
-        <strong>The job posting you open</strong> on LinkedIn or StepStone (title, company, the site’s header facts and
+        <strong>The job posting you open</strong> on LinkedIn, StepStone or XING (title, company, the site’s header facts and
         the description) is sent to <code>api.anthropic.com</code> to be analysed. Before it is sent, the site’s own
         widgets (for example the names of the hiring team on LinkedIn) are removed, and email addresses and phone
         numbers are replaced with <code>[email]</code> and <code>[phone]</code>. The side panel shows the exact text
@@ -69,8 +69,9 @@
       <li><code>sidePanel</code>: to show the analysis next to the job.</li>
       <li>Access to <code>api.anthropic.com</code>: to send the analysis requests described above.</li>
       <li>
-        Content scripts on <code>www.linkedin.com</code> and StepStone job pages
-        (<code>www.stepstone.de/stellenangebote--*</code>): to read the job you open. They only read the page; they
+        Content scripts on <code>www.linkedin.com</code>, StepStone job pages
+        (<code>www.stepstone.de/stellenangebote--*</code>) and XING job pages (<code>www.xing.com/jobs/*</code>): to read
+        the job you open. They only read the page; they
         never click, scroll or submit anything.
       </li>
     </ul>

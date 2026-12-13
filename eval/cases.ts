@@ -879,6 +879,41 @@ What we offer
     },
   },
   {
+    id: 'xing-header-salary',
+    note: "XING's shape: header facts in XING's English interface, the salary only in the header (stated by the employer).",
+    text: `Fernbach Systems GmbH
+Backend-Entwickler Kotlin (m/w/d)
+Nürnberg · Full-time · €62,000 – €74,000 · Hybrid · 1 week ago
+
+Über uns:
+Fernbach Systems entwickelt Software für die Disposition von Werkstätten in ganz Deutschland.
+
+Ihre Aufgaben:
+Sie entwickeln Backend-Services mit Kotlin und Spring Boot
+Sie betreiben unsere Services auf AWS
+Sie stimmen Anforderungen direkt mit unseren Kunden aus dem Kfz-Handwerk ab
+
+Ihr Profil:
+Mindestens 3 Jahre Erfahrung mit Kotlin oder Java
+Erfahrung mit PostgreSQL
+Kenntnisse in Kubernetes sind von Vorteil
+Gute Deutschkenntnisse (B2) für den Kundenkontakt
+
+Wir bieten:
+Unbefristeter Arbeitsvertrag, 2 Tage pro Woche im Büro in Nürnberg
+30 Tage Urlaub, Jobrad`,
+    expect: {
+      company: 'Fernbach',
+      seniority: 'mid',
+      workplace: 'hybrid',
+      location: ['Nürnberg', 'Nuremberg'],
+      contract: 'permanent',
+      salary: { min: 62000, max: 74000, currency: 'EUR' },
+      german: { requirement: 'required', level: 'B2' },
+      stack: { required: ['Kotlin', 'Spring Boot', 'PostgreSQL'], niceToHave: ['Kubernetes'] },
+    },
+  },
+  {
     id: 'held-out-remote-option-en',
     note: 'Header chip Hybrid, description allows fully remote: remote.',
     text: `Senior Product Designer

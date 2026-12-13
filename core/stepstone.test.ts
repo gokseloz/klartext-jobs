@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { recordSeen } from './history';
 import { parseJobHeader } from './linkedin';
-import { postedAgo, stepstoneJobId, stepstoneJobUrl, stepstoneText, type StepStonePage } from './stepstone';
+import { postedAgo } from './site-text';
+import { stepstoneJobId, stepstoneJobUrl, stepstoneText, type StepStonePage } from './stepstone';
 
 const JOB_URL = 'https://www.stepstone.de/stellenangebote--Frontend-Entwickler-m-w-d-Nuernberg-Brightwave-GmbH--14858099-inline.html';
 
