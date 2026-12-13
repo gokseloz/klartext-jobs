@@ -114,13 +114,15 @@ The eval chose the settings (thinking off, low effort: as accurate as medium eff
 
 ## Install
 
-Not in the Chrome Web Store yet. Build it and load it unpacked:
+From the [Chrome Web Store](https://chromewebstore.google.com/detail/eloljhfpajjjmpfkfgipipnanjcbnpkm). Then open the extension's settings, add an [Anthropic API key](https://console.anthropic.com/settings/keys) and paste your CV (or pick the PDF) for the profile.
+
+The store version can be one review behind `main`. To run `main`, build it and load it unpacked:
 
 ```bash
 nvm use && npm install && npm run build
 ```
 
-`chrome://extensions` → Developer mode → Load unpacked → `.output/chrome-mv3`. Then open the extension's settings, add an [Anthropic API key](https://console.anthropic.com/settings/keys) and paste your CV (or pick the PDF) for the profile.
+`chrome://extensions` → Developer mode → Load unpacked → `.output/chrome-mv3`.
 
 Limits: LinkedIn, StepStone (stepstone.de) and XING (xing.com) only; the interface and the analysis are in English (quotes stay in the ad's language); the market report describes your own search, not the market.
 
